@@ -14,8 +14,10 @@ if (typeof window !== 'undefined') {
 if (typeof window !== 'undefined') {
   const params = new URLSearchParams(window.location.search);
   if (params.get('test') === '1' && !window.anna) {
-    // eslint-disable-next-line no-console
-    console.log('Test harness activated via ?test=1 (pre-mount)');
+    if (process.env.NODE_ENV !== 'test') {
+      // eslint-disable-next-line no-console
+      console.log('Test harness activated via ?test=1 (pre-mount)');
+    }
     const mockStorage = new Map();
     window.anna = {
       llm: {

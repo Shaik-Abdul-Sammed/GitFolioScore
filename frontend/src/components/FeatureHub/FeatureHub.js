@@ -157,7 +157,7 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
           <h3 className="text-2xl font-black text-white font-gaming tracking-tight">
             Feature Hub &amp; Career Suite
           </h3>
-          <p className="text-xs text-gray-400 max-w-xl">
+          <p className="text-xs text-gray-200 max-w-xl font-medium">
             Empower your GitHub engineering career with AI mock interviews, code hygiene audits, custom portfolio generators, and salary benchmarks.
           </p>
         </div>
@@ -165,19 +165,19 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
         {/* Search Bar */}
         <div className="relative z-10 w-full md:w-72">
           <div className="relative flex items-center">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" />
+            <Search className="w-4 h-4 text-gray-300 absolute left-3.5 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search 25 tools..."
-              className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-slate-950/80 border border-white/10 text-white text-xs placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-slate-950/80 border border-white/10 text-white text-xs placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 text-gray-400 hover:text-white"
+                className="absolute right-3 text-gray-300 hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -205,7 +205,7 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
                 <span>{tab.icon}</span>
                 <span>{tab.label}</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-black/30 text-gray-400'
+                  isActive ? 'bg-white/20 text-white' : 'bg-black/30 text-gray-300'
                 }`}>
                   {tab.count}
                 </span>
@@ -241,7 +241,7 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
                   <span>{tool.title}</span>
                   <ChevronRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-indigo-400" />
                 </h4>
-                <p className="text-xs text-gray-400 leading-relaxed mt-1 line-clamp-2">
+                <p className="text-xs text-gray-300 leading-relaxed mt-1 line-clamp-2 font-medium">
                   {tool.desc}
                 </p>
               </div>
@@ -251,7 +251,7 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
               <span className="text-[11px] font-semibold text-indigo-400 group-hover:underline">
                 Launch Tool →
               </span>
-              <span className="text-[10px] text-gray-500 font-mono">Instant Access</span>
+              <span className="text-[10px] text-gray-300 font-mono">Instant Access</span>
             </div>
           </div>
         ))}
@@ -265,12 +265,12 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
             onClick={() => setActiveModalId(null)}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-full max-w-xl rounded-3xl bg-slate-900 border border-white/15 p-6 shadow-2xl max-h-[85vh] overflow-y-auto pb-16 manga-panel-modal">
+          <div className="relative z-10 w-full max-w-xl rounded-3xl bg-slate-900 border border-white/15 p-6 shadow-2xl max-h-[85vh] overflow-y-auto pb-16 manga-panel-modal text-gray-200">
             {/* Modal Close Button */}
             <button
               type="button"
               onClick={() => setActiveModalId(null)}
-              className="sticky top-0 float-right -mt-2 -mr-2 p-2 rounded-xl text-gray-400 hover:text-white bg-slate-900/95 hover:bg-slate-800 border border-white/10 transition z-30 shadow-md backdrop-blur-md"
+              className="sticky top-0 float-right -mt-2 -mr-2 p-2 rounded-xl text-gray-300 hover:text-white bg-slate-900/95 hover:bg-slate-800 border border-white/10 transition z-30 shadow-md backdrop-blur-md"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />

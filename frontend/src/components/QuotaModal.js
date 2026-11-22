@@ -29,13 +29,13 @@ function QuotaModal({ isOpen, onClose }) {
             </div>
             <div>
               <h4 className="font-bold text-white text-sm">Anna Credits Needed</h4>
-              <p className="text-[11px] text-gray-400">Host API Quota Reached</p>
+              <p className="text-[11px] text-gray-300">Host API Quota Reached</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="p-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label="Close"
           >
             <X className="w-4 h-4" />

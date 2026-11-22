@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { History, ArrowUpRight, Calendar, Sparkles } from 'lucide-react';
+import { History, ArrowUpRight, ArrowDownRight, Calendar, Sparkles } from 'lucide-react';
 import { computeScore } from '../lib/score';
 
 function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 }) {
@@ -46,8 +46,8 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
 
   const rawPast = pastScoreResult?.score ?? Object.values(pastScoreResult).reduce((sum, v) => sum + (Number(v) || 0), 0);
   const pastScore = Math.min(100, Math.max(25, Math.round(Number(rawPast) || 25)));
-  const scoreDiff = Math.max(0, currentScore - pastScore);
-  const growthPercent = pastScore > 0 ? Math.round((scoreDiff / pastScore) * 100) : 100;
+  const scoreDiff = currentScore - pastScore;
+  const growthPercent = pastScore > 0 ? Math.round((scoreDiff / pastScore) * 100) : 0;
 
   if (!repos || repos.length === 0) {
     return (
@@ -125,13 +125,13 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
           {/* Side by side metric cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <span className="text-xs text-gray-400 flex items-center gap-1">
+              <span className="text-xs text-gray-300 flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" /> 1 Year Ago Snapshot
               </span>
-              <div className="text-2xl font-bold text-gray-300">
-                {pastScore} <span className="text-xs font-normal text-gray-500">/ 100</span>
+              <div className="text-2xl font-bold text-gray-200">
+                {pastScore} <span className="text-xs font-normal text-gray-400">/ 100</span>
               </div>
-              <div className="text-[11px] text-gray-400">
+              <div className="text-[11px] text-gray-300">
                 {oldRepos.length} Repos • {oldStars} Stars
               </div>
             </div>
@@ -141,22 +141,63 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
                 <Sparkles className="w-3.5 h-3.5" /> Today&apos;s Calculated Score
               </span>
               <div className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-indigo-300">
-                {currentScore} <span className="text-xs font-normal text-gray-400">/ 100</span>
+                {currentScore} <span className="text-xs font-normal text-gray-300">/ 100</span>
               </div>
-              <div className="text-[11px] text-gray-300">
+              <div className="text-[11px] text-gray-200 font-medium">
                 {repos.length} Repos • {currentStars} Stars
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-1">
-              <span className="text-xs text-emerald-300 flex items-center gap-1">
-                <ArrowUpRight className="w-3.5 h-3.5" /> Annual Growth Velocity
+            <div
+              className={`p-4 rounded-xl border space-y-1 ${
+                scoreDiff < 0
+                  ? 'bg-rose-950/20 border-rose-500/30'
+                  : scoreDiff > 0
+                  ? 'bg-emerald-950/20 border-emerald-500/30'
+                  : 'bg-slate-800/40 border-slate-700/50'
+              }`}
+            >
+              <span
+                className={`text-xs flex items-center gap-1 ${
+                  scoreDiff < 0
+                    ? 'text-rose-300'
+                    : scoreDiff > 0
+                    ? 'text-emerald-300'
+                    : 'text-gray-300'
+                }`}
+              >
+                {scoreDiff < 0 ? (
+                  <ArrowDownRight className="w-3.5 h-3.5 text-rose-400" />
+                ) : (
+                  <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />
+                )}
+                <span>Annual Growth Velocity</span>
               </span>
-              <div className="text-2xl font-black text-emerald-400">
-                +{scoreDiff > 0 ? scoreDiff : 0} pts
+              <div
+                className={`text-2xl font-black ${
+                  scoreDiff < 0
+                    ? 'text-rose-400'
+                    : scoreDiff > 0
+                    ? 'text-emerald-400'
+                    : 'text-gray-200'
+                }`}
+              >
+                {scoreDiff > 0 ? `+${scoreDiff}` : scoreDiff} pts
               </div>
-              <div className="text-[11px] text-emerald-300 font-semibold">
-                +{growthPercent}% portfolio improvement
+              <div
+                className={`text-[11px] font-semibold ${
+                  scoreDiff < 0
+                    ? 'text-rose-300'
+                    : scoreDiff > 0
+                    ? 'text-emerald-300'
+                    : 'text-gray-300'
+                }`}
+              >
+                {scoreDiff > 0
+                  ? `+${growthPercent}% portfolio improvement`
+                  : scoreDiff < 0
+                  ? `${growthPercent}% portfolio change`
+                  : '0% score change (stable)'}
               </div>
             </div>
           </div>
@@ -164,7 +205,7 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
           {/* Animated Growth Timeline Bar */}
           <div className="p-4 rounded-xl bg-slate-950 border border-white/10 space-y-3">
             <div className="flex items-center justify-between text-xs font-semibold">
-              <span className="text-gray-400">Yearly Evolution Trajectory</span>
+              <span className="text-gray-300">Yearly Evolution Trajectory</span>
               <span className="text-cyan-400 font-mono">+{repos.length - oldRepos.length} Repos Built This Year</span>
             </div>
 
@@ -175,7 +216,7 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
               />
             </div>
 
-            <div className="flex justify-between text-[11px] text-gray-400 font-mono">
+            <div className="flex justify-between text-[11px] text-gray-300 font-mono">
               <span>Past Baseline ({pastScore})</span>
               <span className="text-emerald-400 font-bold">Present ({currentScore})</span>
               <span>100 (Max Bar)</span>
@@ -188,13 +229,13 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
         <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3 animate-fade-in text-xs text-gray-300">
           <div className="font-bold text-white text-sm">Repositories Active 1 Year Ago:</div>
           {oldRepos.length === 0 ? (
-            <p className="text-gray-400 italic">No repositories recorded over 1 year ago.</p>
+            <p className="text-gray-300 italic">No repositories recorded over 1 year ago.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {oldRepos.map((r) => (
                 <div key={r.name} className="p-2.5 rounded-lg bg-black/40 border border-white/5">
                   <div className="font-semibold text-cyan-300">@{r.name}</div>
-                  <div className="text-gray-400 text-[11px]">Created {new Date(r.created_at).toLocaleDateString()}</div>
+                  <div className="text-gray-300 text-[11px]">Created {new Date(r.created_at).toLocaleDateString()}</div>
                 </div>
               ))}
             </div>
@@ -209,7 +250,7 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
             {repos.slice(0, 6).map((r) => (
               <div key={r.name} className="p-2.5 rounded-lg bg-black/40 border border-white/5">
                 <div className="font-semibold text-emerald-300">@{r.name}</div>
-                <div className="text-gray-400 text-[11px]">{r.language || 'Code'} • {getRepoStars(r)} stars</div>
+                <div className="text-gray-300 text-[11px]">{r.language || 'Code'} • {getRepoStars(r)} stars</div>
               </div>
             ))}
           </div>

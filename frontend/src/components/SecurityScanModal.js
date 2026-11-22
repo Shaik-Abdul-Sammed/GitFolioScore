@@ -160,7 +160,7 @@ Generate a realistic cybersecurity hygiene report in ONLY valid JSON:
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10"
+                className="p-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/10"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -184,7 +184,7 @@ Generate a realistic cybersecurity hygiene report in ONLY valid JSON:
                     <p className="text-xs text-cyan-200/90 mt-1">{report.leaksSummary}</p>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-gray-400 uppercase font-bold">Simulated Breaches</span>
+                    <span className="text-[10px] text-gray-300 uppercase font-bold">Simulated Breaches</span>
                     <div className="text-xl font-mono font-bold text-amber-400">{report.breachSimCount}</div>
                   </div>
                 </div>
@@ -200,7 +200,7 @@ Generate a realistic cybersecurity hygiene report in ONLY valid JSON:
                       )}
                       <div>
                         <div className="font-semibold text-white">{f.title}</div>
-                        <div className="text-gray-400 text-[11px] mt-0.5">{f.desc}</div>
+                        <div className="text-gray-300 text-[11px] mt-0.5">{f.desc}</div>
                       </div>
                     </div>
                   ))}

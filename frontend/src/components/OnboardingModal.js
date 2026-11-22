@@ -64,7 +64,7 @@ function OnboardingModal({ isOpen, onClose, onQuickTry }) {
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10"
+            className="p-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/10"
             aria-label="Close walkthrough"
           >
             <X className="w-4 h-4" />
@@ -88,7 +88,7 @@ function OnboardingModal({ isOpen, onClose, onQuickTry }) {
                   </span>
                   {st.title}
                 </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed">
+                <p className="text-[11px] text-gray-300 leading-relaxed font-medium">
                   {st.desc}
                 </p>
               </div>
@@ -109,7 +109,7 @@ function OnboardingModal({ isOpen, onClose, onQuickTry }) {
           </button>
 
           <div className="text-center">
-            <span className="text-[11px] text-gray-400 mr-1.5">Or test immediately:</span>
+            <span className="text-[11px] text-gray-300 mr-1.5">Or test immediately:</span>
             <button
               type="button"
               onClick={() => {

@@ -305,7 +305,7 @@ export function generateInsights({
     if (profile.location) strengths.push('Location specified');
     if (profile.company) strengths.push('Company specified');
     if ((profile.public_repos || 0) >= 3) strengths.push('Good number of public repos');
-    if (Object.keys(languageCount).length >= 3) strengths.push('Diverse language usage');
+    if (Object.keys(languageCount || {}).length >= 3) strengths.push('Diverse language usage');
   } else {
     strengths.push('Analyzing specific repository');
   }
@@ -316,15 +316,68 @@ export function generateInsights({
   if (consistentReposCount >= (isRepo ? 1 : 2)) strengths.push('Consistent commit activity');
   if (repos.some(r => r.hasCI)) strengths.push('Automated Testing & CI/CD workflows detected');
 
-  // Red Flags
-  if (readmeCount < reposCount / 2) redFlags.push('Many repositories missing README');
-  if (detailedReadmeCount < reposCount / 4) redFlags.push('READMEs lack depth/detail');
-  if (inactiveRepos > reposCount / 2) redFlags.push('High ratio of inactive repositories');
-  if (topReposCount > 0 && consistentReposCount < topReposCount / 2) redFlags.push('Inconsistent commit activity');
-  if (repos.filter(r => !r.description).length > 0) redFlags.push('Repositories missing description');
-  if (repos.length > 0 && repos.some(r => !r.license)) redFlags.push('Missing Open Source License');
+  // Repos missing READMEs
+  const missingReadmeRepos = repos.filter((r) => !r.hasReadme);
+  // Repos missing open source licenses
+  const missingLicenseRepos = repos.filter((r) => !r.license);
+  // Repos missing automated test / CI
+  const missingCiRepos = repos.filter((r) => !r.hasCI);
+  // Repos missing descriptions
+  const missingDescRepos = repos.filter((r) => !r.description);
+  // Repos with shallow README
+  const shallowReadmeRepos = repos.filter((r) => r.hasReadme && (!r.readmeSize || r.readmeSize < 250));
 
-  // Suggestions
+  // ── STEP 1: REPO-LEVEL EVIDENCE FOR RED FLAGS (never generic) ──────────
+  if (missingReadmeRepos.length > 0) {
+    missingReadmeRepos.slice(0, 4).forEach((r) => {
+      redFlags.push(`Missing README in repo: ${r.name}`);
+    });
+  }
+
+  if (shallowReadmeRepos.length > 0) {
+    shallowReadmeRepos.slice(0, 3).forEach((r) => {
+      redFlags.push(`README lacks depth/detail in repo: ${r.name}`);
+    });
+  }
+
+  if (missingLicenseRepos.length > 0) {
+    missingLicenseRepos.slice(0, 4).forEach((r) => {
+      redFlags.push(`Missing license in repo: ${r.name}`);
+    });
+  }
+
+  if (missingCiRepos.length > 0 && repos.length > 0) {
+    missingCiRepos.slice(0, 3).forEach((r) => {
+      redFlags.push(`Missing tests/CI in repo: ${r.name}`);
+    });
+  }
+
+  if (missingDescRepos.length > 0) {
+    missingDescRepos.slice(0, 3).forEach((r) => {
+      redFlags.push(`Missing description in repo: ${r.name}`);
+    });
+  }
+
+  if (inactiveRepos > 0) {
+    const staleRepos = repos.filter((r) => {
+      const lastUpdated = new Date(r.updated_at || r.pushed_at || 0).getTime();
+      return lastUpdated > 0 && (Date.now() - lastUpdated) > 180 * 24 * 60 * 60 * 1000;
+    });
+    if (staleRepos.length > 0) {
+      staleRepos.slice(0, 3).forEach((r) => {
+        redFlags.push(`Inconsistent commit activity in repo: ${r.name}`);
+      });
+    }
+  }
+
+  // ── STEP 2: FIX CONTRADICTIONS FOR HIGH SCORING CATEGORIES (>=85%) ───────
+  const docsPct = reposCount > 0 ? (readmeCount / reposCount) * 100 : 0;
+  const isHighDocs = docsPct >= 85 && detailedReadmeCount >= Math.floor(reposCount * 0.7);
+  if (isHighDocs) {
+    strengths.push('Exceptional documentation coverage across repositories (100% docs baseline)');
+  }
+
+  // Suggestions with REPO-LEVEL EVIDENCE (never generic)
   if (!isRepo && profile) {
     if (!profile.bio) suggestions.push('Add a bio to your profile');
     if (!profile.avatar_url) suggestions.push('Add a profile picture');
@@ -332,19 +385,50 @@ export function generateInsights({
     if (!profile.company) suggestions.push('Add your company or organization');
   }
 
-  if (readmeCount < reposCount) suggestions.push('Add README to all repositories');
-  if (detailedReadmeCount < reposCount / 2) suggestions.push('Expand READMEs with detailed project info');
-  if (inactiveRepos > 0) suggestions.push('Archive or update inactive repositories');
-  if (topReposCount > 0 && consistentReposCount < topReposCount) suggestions.push('Commit more consistently to top projects');
-  if (!isRepo && Object.keys(languageCount).length < 3) suggestions.push('Try using more programming languages');
-  if (repos.filter(r => !r.description).length > 0) suggestions.push('Add descriptions to all repositories');
-  if (repos.filter(r => !r.topics || r.topics.length === 0).length > 0) suggestions.push('Add topics (tags) to repositories');
+  // Only suggest documentation if docs is NOT >= 85%
+  if (!isHighDocs) {
+    if (missingReadmeRepos.length > 0) {
+      missingReadmeRepos.slice(0, 3).forEach((r) => {
+        suggestions.push(`Add comprehensive README with setup instructions to repo: ${r.name}`);
+      });
+    } else if (shallowReadmeRepos.length > 0) {
+      shallowReadmeRepos.slice(0, 2).forEach((r) => {
+        suggestions.push(`Expand documentation depth and architecture diagrams in repo: ${r.name}`);
+      });
+    }
+  }
+
+  if (missingLicenseRepos.length > 0) {
+    missingLicenseRepos.slice(0, 3).forEach((r) => {
+      suggestions.push(`Add open-source license (MIT/Apache-2.0) to repo: ${r.name}`);
+    });
+  }
+
+  if (missingCiRepos.length > 0) {
+    missingCiRepos.slice(0, 3).forEach((r) => {
+      suggestions.push(`Add automated test suite and GitHub Actions CI workflow to repo: ${r.name}`);
+    });
+  }
+
+  if (missingDescRepos.length > 0) {
+    missingDescRepos.slice(0, 3).forEach((r) => {
+      suggestions.push(`Add repository overview description to repo: ${r.name}`);
+    });
+  }
+
+  if (!isRepo && Object.keys(languageCount || {}).length < 3) {
+    suggestions.push('Expand technology stack diversity across future repositories');
+  }
 
   // Score-based priority focus
   if (score < 40) {
     suggestions.unshift('CRITICAL: Focus on basic profile completeness and repository descriptions.');
   } else if (score < 70) {
-    suggestions.unshift('STRATEGY: Enhance documentation depth and commit consistency to reach the elite bracket.');
+    if (isHighDocs) {
+      suggestions.unshift('STRATEGY: Enhance test coverage and commit consistency to reach the elite bracket.');
+    } else {
+      suggestions.unshift('STRATEGY: Enhance documentation depth and commit consistency to reach the elite bracket.');
+    }
   } else {
     suggestions.unshift('POLISH: Increase community impact and technical diversity for maximum recruiter attraction.');
   }

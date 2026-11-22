@@ -323,8 +323,10 @@ function App() {
           // ignore
         }
         if (isMounted) setXp(0);
-        // eslint-disable-next-line no-console
-        console.log('[GitFolioScore] Developer XP reset to Level 0 (0 XP)');
+        if (process.env.NODE_ENV !== 'test') {
+          // eslint-disable-next-line no-console
+          console.log('[GitFolioScore] Developer XP reset to Level 0 (0 XP)');
+        }
         if (typeof window.location?.reload === 'function') {
           window.location.reload();
         }
@@ -482,8 +484,10 @@ function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('test') === '1' && !window.anna) {
-      // eslint-disable-next-line no-console
-      console.log('Test harness activated via ?test=1');
+      if (process.env.NODE_ENV !== 'test') {
+        // eslint-disable-next-line no-console
+        console.log('Test harness activated via ?test=1');
+      }
       window.anna = {
         llm: {
           complete: async () => {
@@ -605,20 +609,32 @@ function App() {
         return;
       }
       if (err.code === 'API_UNAVAILABLE') {
-        const fallbackActions = (report.suggestions || []).slice(0, 3).map((s, idx) => ({
+        const docsScore = report.scoreBreakdown?.docs ?? 0;
+        const docsPct = Math.round((docsScore / 10) * 100);
+
+        let fallbackActions = (report.suggestions || []).slice(0, 3).map((s, idx) => ({
           action: s,
           rationale: `Directly targets key portfolio signals to boost ${role || 'engineering'} hiring readiness (Priority ${idx + 1}).`,
         }));
+
+        // Strict 85% rule: If docs >= 85%, remove any documentation suggestions
+        if (docsPct >= 85) {
+          fallbackActions = fallbackActions.filter((item) => !/readme|license|documentation/i.test(item.action));
+        }
+
         if (fallbackActions.length === 0) {
           fallbackActions.push({
-            action: 'Add comprehensive READMEs and architecture diagrams to flagship projects',
-            rationale: 'Signals engineering maturity and clear documentation hygiene to technical recruiters.',
+            action: 'Deploy automated CI/CD workflows and unit test coverage to flagship repositories',
+            rationale: 'Signals engineering rigor and deployment automation to senior technical recruiters.',
           });
         }
+
+        const fallbackSummary = report.strengths?.[0]
+          ? `${report.strengths[0]}.${docsPct >= 85 ? ' Exceptional documentation baseline verified.' : ''} Recommended priority focus: ${fallbackActions[0]?.action || 'Strengthen testing and system architecture'}.`
+          : `Evaluated technical portfolio for @${report.profile?.login || 'developer'} with overall rating of ${report.score}/100.`;
+
         const fallbackAdvice = {
-          summary: report.strengths?.[0]
-            ? `${report.strengths[0]}. Recommended priority focus: ${report.suggestions?.[0] || 'Expand project documentation depth'}.`
-            : `Evaluated technical portfolio for @${report.profile?.login || 'developer'} with overall rating of ${report.score}/100.`,
+          summary: fallbackSummary,
           actions: fallbackActions,
           shareText: `I scored ${report.score}/100 (${calculatePercentile(report.score)}) on GitFolioScore! Check out my GitHub portfolio audit & career coaching summary.`,
           timeToHireWeeks: report.score >= 80 ? 4 : report.score >= 60 ? 8 : 12,
@@ -912,8 +928,12 @@ function App() {
     const utterance = new SpeechSynthesisUtterance(textToRead);
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
-    setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
+    try {
+      setIsSpeaking(true);
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      setIsSpeaking(false);
+    }
   };
 
   // Claim primary portfolio
@@ -964,6 +984,7 @@ function App() {
   const handleRoleChange = (newRole) => {
     setTargetRole(newRole);
     if (data && data.profile) {
+      setPreviousScore(data.score);
       const activeRepos = (data.repos && data.repos.length > 0) ? data.repos : (data.topRepos || []);
       const updatedReport = calculateReport({
         profile: data.profile,
@@ -1609,21 +1630,49 @@ function App() {
                   </div>
 
                   {/* Code Complexity & Technical Debt Deductions */}
-                  <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider font-gaming">
-                        <AlertTriangle className="w-4 h-4 text-amber-400" />
-                        <span>Code Complexity &amp; Technical Debt Deduction</span>
+                  {(() => {
+                    const missingReadmeRepos = (data?.topRepos || []).filter((r) => !r.hasReadme).map((r) => r.name);
+                    const missingDescRepos = (data?.topRepos || []).filter((r) => !r.description).map((r) => r.name);
+                    const defaultDeduction = (missingReadmeRepos.length + missingDescRepos.length) * 2;
+                    const deduction = advice.codeComplexity?.deduction !== undefined ? advice.codeComplexity.deduction : defaultDeduction;
+
+                    let explanation = advice.codeComplexity?.explanation;
+                    if (!explanation || !/repo:/i.test(explanation)) {
+                      if (missingReadmeRepos.length > 0 || missingDescRepos.length > 0) {
+                        const issues = [];
+                        if (missingReadmeRepos.length > 0) {
+                          issues.push(`Missing README in repo: ${missingReadmeRepos.slice(0, 3).join(', ')}`);
+                        }
+                        if (missingDescRepos.length > 0) {
+                          issues.push(`Missing description in repo: ${missingDescRepos.slice(0, 3).join(', ')}`);
+                        }
+                        explanation = `Staff Engineer analysis: Technical debt identified. ${issues.join('. ')}.`;
+                      } else {
+                        explanation = 'Staff Engineer analysis: Clean repository architecture with comprehensive documentation and descriptive metadata verified across public repositories.';
+                      }
+                    }
+
+                    return (
+                      <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider font-gaming">
+                            <AlertTriangle className="w-4 h-4 text-amber-400" />
+                            <span>Code Complexity &amp; Technical Debt Deduction</span>
+                          </div>
+                          <span
+                            className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full font-gaming ${
+                              deduction > 0
+                                ? 'text-rose-300 bg-rose-500/20 border border-rose-500/30'
+                                : 'text-emerald-300 bg-emerald-500/20 border border-emerald-500/30'
+                            }`}
+                          >
+                            {deduction > 0 ? `-${deduction} PTS DEDUCTED` : '0 PTS DEDUCTED (CLEAN)'}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-200 leading-relaxed font-medium">{explanation}</p>
                       </div>
-                      <span className="text-[11px] font-bold text-rose-300 bg-rose-500/20 border border-rose-500/30 px-2.5 py-0.5 rounded-full font-gaming">
-                        -{advice.codeComplexity?.deduction ?? Math.max(3, (data?.topRepos?.filter((r) => !r.hasReadme).length || 1) * 3)} PTS DEDUCTED
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-300 leading-relaxed">
-                      {advice.codeComplexity?.explanation ||
-                        'Staff Engineer analysis: Missing unit test suites or repository descriptions detected across public repositories, indicating technical debt drag in hiring pipeline screenings.'}
-                    </p>
-                  </div>
+                    );
+                  })()}
 
                   {/* Phase 2, Feature 6: Time-to-Hire Estimator */}
                   {advice.timeToHireWeeks !== undefined && (
@@ -1691,7 +1740,7 @@ function App() {
                               {idx + 1}
                             </span>
                             <h5 className="font-semibold text-sm mb-1">{item.action}</h5>
-                            <p className="text-xs text-gray-400 leading-relaxed">{item.rationale}</p>
+                            <p className="text-xs text-gray-300 leading-relaxed font-medium">{item.rationale}</p>
                           </div>
                         </div>
                       ))}
@@ -1701,7 +1750,7 @@ function App() {
                   {/* Shareable Blurb */}
                   {advice.shareText && (
                     <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10">
-                      <p className="text-xs text-gray-400 italic flex-1">
+                      <p className="text-xs text-gray-200 italic flex-1 font-medium">
                         &ldquo;{advice.shareText}&rdquo;
                       </p>
                       <button

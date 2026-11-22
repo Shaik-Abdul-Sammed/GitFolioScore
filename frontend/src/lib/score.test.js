@@ -43,7 +43,7 @@ describe('score.js - Pure Scoring Logic', () => {
 
       expect(report.score).toBeLessThan(30);
       expect(report.suggestions).toContain('Add a bio to your profile');
-      expect(report.redFlags).toContain('Many repositories missing README');
+      expect(report.redFlags).toContain('Missing README in repo: project-a');
       expect(report.scoreBreakdown.docs).toBe(0);
       expect(report.scoreBreakdown.profile).toBe(0);
     });
@@ -93,7 +93,7 @@ describe('score.js - Pure Scoring Logic', () => {
       expect(report.strengths).toContain('Good number of public repos');
       expect(report.strengths).toContain('Project has received stars');
       expect(report.strengths).toContain('Detailed documentation found');
-      expect(report.redFlags).not.toContain('Many repositories missing README');
+      expect(report.redFlags.some((f) => f.includes('Missing README'))).toBe(false);
     });
   });
 
@@ -144,8 +144,8 @@ describe('score.js - Pure Scoring Logic', () => {
       // Poor report has a strictly lower overall score and docs subscore
       expect(poorReport.score).toBeLessThan(goodReport.score);
       expect(poorReport.scoreBreakdown.docs).toBeLessThan(goodReport.scoreBreakdown.docs);
-      expect(poorReport.redFlags).toContain('Many repositories missing README');
-      expect(goodReport.redFlags).not.toContain('Many repositories missing README');
+      expect(poorReport.redFlags).toContain('Missing README in repo: undocumented-repo-1');
+      expect(goodReport.redFlags.some((f) => f.includes('Missing README'))).toBe(false);
     });
   });
 

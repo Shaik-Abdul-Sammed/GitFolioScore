@@ -381,7 +381,7 @@ const ScoreCard = ({ score, profile, previousScore, showDetails = true, onShare,
                 <span className="text-4xl font-extrabold font-gaming tracking-wide shonen-score-slam" style={{ color: scoreColor }}>
                   {displayScore}
                 </span>
-                <span className="text-xs font-medium font-gaming text-gray-400">/100</span>
+                <span className="text-xs font-medium font-gaming text-gray-300">/100</span>
               </div>
             </div>
 
@@ -569,7 +569,7 @@ const ScoreCard = ({ score, profile, previousScore, showDetails = true, onShare,
               </div>
               <button
                 onClick={() => setShowBioModal(false)}
-                className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition"
+                className="p-1 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -597,7 +597,7 @@ const ScoreCard = ({ score, profile, previousScore, showDetails = true, onShare,
                 >
                   {generatedBio}
                 </div>
-                <div className="flex items-center justify-between text-xs text-gray-400">
+                <div className="flex items-center justify-between text-xs text-gray-300 font-medium">
                   <span>Character count: <b>{generatedBio.length}</b> / 160 max</span>
                   <span className="text-emerald-400 font-semibold">Ready for GitHub Settings</span>
                 </div>

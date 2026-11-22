@@ -54,7 +54,7 @@ export function GoodFirstIssuesModal({ languages = [], onClose, onToast }) {
           </div>
           <div>
             <h4 className="font-bold text-white text-sm">&ldquo;Good First Issue&rdquo; Open Source Finder</h4>
-            <p className="text-[11px] text-gray-400">Curated starter contributions matching your stack: <b className="text-emerald-400">{primaryLang}</b></p>
+            <p className="text-[11px] text-gray-300">Curated starter contributions matching your stack: <b className="text-emerald-400">{primaryLang}</b></p>
           </div>
         </div>
       </div>
@@ -68,7 +68,7 @@ export function GoodFirstIssuesModal({ languages = [], onClose, onToast }) {
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   {iss.difficulty}
                 </span>
-                <span className="text-[10px] text-gray-400 font-mono">⏱️ {iss.time}</span>
+                <span className="text-[10px] text-gray-300 font-mono">⏱️ {iss.time}</span>
               </div>
             </div>
             <h5 className="font-semibold text-white leading-snug">{iss.title}</h5>
@@ -122,7 +122,7 @@ export function ContributionMatchmakerModal({ languages = [], onClose }) {
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Open Source Contribution Matchmaker</h4>
-          <p className="text-[11px] text-gray-400">Targeted open-source niches where your skill set delivers maximum impact</p>
+          <p className="text-[11px] text-gray-300">Targeted open-source niches where your skill set delivers maximum impact</p>
         </div>
       </div>
 
@@ -136,7 +136,7 @@ export function ContributionMatchmakerModal({ languages = [], onClose }) {
               </span>
             </div>
             <p className="text-gray-200 leading-relaxed">{rec.reason}</p>
-            <div className="pt-1 flex items-center justify-between text-[11px] text-gray-400 border-t border-white/5">
+            <div className="pt-1 flex items-center justify-between text-[11px] text-gray-300 border-t border-white/5">
               <span><b>Target Ecosystems:</b> {rec.examples}</span>
               <span className="text-emerald-400 font-medium">{rec.impact}</span>
             </div>
@@ -183,7 +183,7 @@ export function HackathonScoutModal({ onClose }) {
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Global AI &amp; Developer Hackathon Scout</h4>
-          <p className="text-[11px] text-gray-400">Curated high-signal competitive coding &amp; agent hackathons</p>
+          <p className="text-[11px] text-gray-300">Curated high-signal competitive coding &amp; agent hackathons</p>
         </div>
       </div>
 
@@ -193,11 +193,11 @@ export function HackathonScoutModal({ onClose }) {
             <div className="flex items-center justify-between">
               <div>
                 <h5 className="font-bold text-white text-sm">{h.name}</h5>
-                <span className="text-[11px] text-gray-400">{h.sponsor}</span>
+                <span className="text-[11px] text-gray-300">{h.sponsor}</span>
               </div>
               <div className="text-right">
                 <span className="text-xs font-bold text-amber-400 font-mono block">{h.prize}</span>
-                <span className="text-[10px] text-gray-400">{h.dates}</span>
+                <span className="text-[10px] text-gray-300">{h.dates}</span>
               </div>
             </div>
             <p className="text-[11px] text-gray-300"><b>Theme:</b> {h.theme}</p>
@@ -251,7 +251,7 @@ export function DeveloperMatchmakerModal({ username, score, languages = [], onCl
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Developer Peer Matchmaker</h4>
-          <p className="text-[11px] text-gray-400">Discover complementary GitHub engineers for open-source side projects</p>
+          <p className="text-[11px] text-gray-300">Discover complementary GitHub engineers for open-source side projects</p>
         </div>
       </div>
 
@@ -316,7 +316,7 @@ https://github.com/${username}`;
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Senior Engineering Mentor Outreach Pitch</h4>
-          <p className="text-[11px] text-gray-400">Respectful, high-conversion async cold message to Staff/Principal Engineers</p>
+          <p className="text-[11px] text-gray-300">Respectful, high-conversion async cold message to Staff/Principal Engineers</p>
         </div>
       </div>
 

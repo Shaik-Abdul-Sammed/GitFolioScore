@@ -98,7 +98,7 @@ Resolves GitFolioScore audit recommendation: **${redFlag}**
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition"
+            className="p-1 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -118,7 +118,7 @@ Resolves GitFolioScore audit recommendation: **${redFlag}**
               className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition border ${
                 tab === 'issue'
                   ? 'bg-indigo-500 text-white border-indigo-400 shadow'
-                  : 'bg-white/5 border-white/10 text-gray-400 hover:text-white'
+                  : 'bg-white/5 border-white/10 text-gray-300 hover:text-white'
               }`}
             >
               GitHub Issue Template
@@ -128,7 +128,7 @@ Resolves GitFolioScore audit recommendation: **${redFlag}**
               className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition border ${
                 tab === 'pr'
                   ? 'bg-indigo-500 text-white border-indigo-400 shadow'
-                  : 'bg-white/5 border-white/10 text-gray-400 hover:text-white'
+                  : 'bg-white/5 border-white/10 text-gray-300 hover:text-white'
               }`}
             >
               <GitPullRequest className="w-3.5 h-3.5" />

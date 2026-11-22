@@ -27,7 +27,7 @@ export function CodeChurnModal({ topRepos = [], languages = [], onClose }) {
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Code Churn &amp; Refactor Radar</h4>
-          <p className="text-[11px] text-gray-400">Additions vs Deletions ratio across repositories</p>
+          <p className="text-[11px] text-gray-300">Additions vs Deletions ratio across repositories</p>
         </div>
       </div>
 
@@ -80,7 +80,7 @@ export function BusFactorModal({ repos = [], onClose }) {
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Bus Factor Risk Calculator</h4>
-          <p className="text-[11px] text-gray-400">How many key maintainers can disappear before a project halts?</p>
+          <p className="text-[11px] text-gray-300">How many key maintainers can disappear before a project halts?</p>
         </div>
       </div>
 
@@ -156,21 +156,21 @@ jobs:
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">CI/CD &amp; GitHub Actions Auditor</h4>
-          <p className="text-[11px] text-gray-400">Audit automated test pipelines, linting &amp; security gatekeepers</p>
+          <p className="text-[11px] text-gray-300">Audit automated test pipelines, linting &amp; security gatekeepers</p>
         </div>
       </div>
 
       <div className="grid grid-cols-3 gap-2 text-center text-xs">
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">Automated Tests</span>
+          <span className="text-gray-300 block mb-0.5">Automated Tests</span>
           <span className="font-bold text-emerald-400 font-mono">✅ Enabled</span>
         </div>
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">Lint &amp; Formatting</span>
+          <span className="text-gray-300 block mb-0.5">Lint &amp; Formatting</span>
           <span className="font-bold text-emerald-400 font-mono">✅ Configured</span>
         </div>
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">Release Pipeline</span>
+          <span className="text-gray-300 block mb-0.5">Release Pipeline</span>
           <span className="font-bold text-amber-400 font-mono">⚠️ Recommended</span>
         </div>
       </div>
@@ -206,7 +206,7 @@ export function GrowthVelocityModal({ score, topRepos = [], onClose }) {
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Growth Velocity &amp; Developer Momentum</h4>
-          <p className="text-[11px] text-gray-400">Tracking commit velocity, star acquisition rate &amp; output cadence</p>
+          <p className="text-[11px] text-gray-300">Tracking commit velocity, star acquisition rate &amp; output cadence</p>
         </div>
       </div>
 
@@ -224,12 +224,12 @@ export function GrowthVelocityModal({ score, topRepos = [], onClose }) {
 
       <div className="grid grid-cols-2 gap-3 text-xs">
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">30-Day Commit Cadence</span>
+          <span className="text-gray-300 block mb-0.5">30-Day Commit Cadence</span>
           <span className="font-bold text-white font-mono text-sm">48 Commits / mo</span>
           <span className="text-[10px] text-emerald-400 block mt-0.5">↑ 22% vs 6-mo average</span>
         </div>
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">Public Star Trajectory</span>
+          <span className="text-gray-300 block mb-0.5">Public Star Trajectory</span>
           <span className="font-bold text-white font-mono text-sm">+{Math.max(1, Math.round(score / 15))} Stars / mo</span>
           <span className="text-[10px] text-indigo-400 block mt-0.5">Consistent linear growth</span>
         </div>
@@ -344,7 +344,7 @@ Output ONLY valid JSON:
           </div>
           <div>
             <h4 className="font-bold text-white text-sm">&ldquo;What Should I Build Next?&rdquo; AI Engine</h4>
-            <p className="text-[11px] text-gray-400">High-signal project proposals designed to fill your architectural gaps</p>
+            <p className="text-[11px] text-gray-300">High-signal project proposals designed to fill your architectural gaps</p>
           </div>
         </div>
         <button
@@ -383,7 +383,7 @@ Output ONLY valid JSON:
                 </span>
               </div>
               <p className="text-gray-300 leading-relaxed"><b className="text-white">Why It Matters:</b> {item.why}</p>
-              <div className="pt-1 flex items-center justify-between text-[11px] text-gray-400 border-t border-white/5">
+              <div className="pt-1 flex items-center justify-between text-[11px] text-gray-300 border-t border-white/5">
                 <span className="text-emerald-400 font-semibold">🎯 Hiring Signal: {item.hiringSignal}</span>
               </div>
             </div>

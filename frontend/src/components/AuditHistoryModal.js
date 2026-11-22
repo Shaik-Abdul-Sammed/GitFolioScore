@@ -251,7 +251,7 @@ export default function AuditHistoryModal({
                   {history.length} {history.length === 1 ? 'audit' : 'audits'}
                 </span>
               </div>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-300">
                 Chronological timeline with score tracking, notes, and role benchmarks
               </p>
             </div>
@@ -282,7 +282,7 @@ export default function AuditHistoryModal({
               type="button"
               onClick={onClose}
               aria-label="Close Audit History"
-              className="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 border border-white/10 transition"
+              className="p-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 border border-white/10 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -294,7 +294,7 @@ export default function AuditHistoryModal({
           <div className="flex flex-col sm:flex-row gap-2.5">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+              <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-300 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Filter by username, note, or tag..."
@@ -306,7 +306,7 @@ export default function AuditHistoryModal({
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white"
+                  className="absolute right-2.5 top-1/2 transform -translate-y-1/2 text-gray-300 hover:text-white"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -361,7 +361,7 @@ export default function AuditHistoryModal({
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition ${
                   onlyMyPortfolio
                     ? 'bg-amber-500/25 text-amber-300 border border-amber-500/40 ring-1 ring-amber-400/30'
-                    : 'bg-white/5 text-gray-400 hover:text-white border border-white/10'
+                    : 'bg-white/5 text-gray-300 hover:text-white border border-white/10'
                 }`}
               >
                 <Crown className="w-3.5 h-3.5 text-amber-400" />
@@ -369,13 +369,13 @@ export default function AuditHistoryModal({
               </button>
 
               {claimedUser && (
-                <span className="text-[11px] text-gray-400 hidden md:inline">
+                <span className="text-[11px] text-gray-300 hidden md:inline">
                   Claimed: <strong className="text-amber-300">@{claimedUser}</strong>
                 </span>
               )}
             </div>
 
-            <div className="text-[11px] text-gray-400">
+            <div className="text-[11px] text-gray-300">
               Showing <strong>{filteredEntries.length}</strong> of {history.length}
             </div>
           </div>
@@ -384,16 +384,16 @@ export default function AuditHistoryModal({
         {/* Timeline Content Area */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {loading ? (
-            <div className="text-center py-12 text-gray-400 text-sm">
+            <div className="text-center py-12 text-gray-300 text-sm">
               Loading audit timeline...
             </div>
           ) : filteredEntries.length === 0 ? (
             <div className="text-center py-12 space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400">
+              <div className="w-12 h-12 mx-auto rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300">
                 <Clock className="w-6 h-6" />
               </div>
               <div className="text-sm font-bold text-white">No audits found</div>
-              <p className="text-xs text-gray-400 max-w-sm mx-auto">
+              <p className="text-xs text-gray-300 max-w-sm mx-auto">
                 {searchQuery || selectedRole !== 'All Roles' || onlyMyPortfolio
                   ? 'No records match your active search and filter criteria.'
                   : 'You have not audited any GitHub portfolios yet. Search for a profile above to start building your audit timeline!'}
@@ -455,7 +455,7 @@ export default function AuditHistoryModal({
                                 @{entry.username}
                               </span>
                               {entry.name && entry.name !== entry.username && (
-                                <span className="text-xs text-gray-400">
+                                <span className="text-xs text-gray-300">
                                   ({entry.name})
                                 </span>
                               )}
@@ -470,12 +470,12 @@ export default function AuditHistoryModal({
                                 </span>
                               )}
                             </div>
-                            <div className="flex items-center gap-2 text-xs text-gray-400 pt-0.5">
+                            <div className="flex items-center gap-2 text-xs text-gray-300 pt-0.5">
                               <span className="text-indigo-300 font-medium">
                                 {entry.targetRole}
                               </span>
                               <span>•</span>
-                              <span className="text-gray-400 text-[11px] flex items-center gap-1">
+                              <span className="text-gray-300 text-[11px] flex items-center gap-1">
                                 <Calendar className="w-3 h-3" />
                                 {formatTimestamp(entry.timestamp)}
                               </span>
@@ -559,7 +559,7 @@ export default function AuditHistoryModal({
                             <button
                               type="button"
                               onClick={() => setEditingId(null)}
-                              className="px-2.5 py-1 rounded-lg text-xs text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 transition"
+                              className="px-2.5 py-1 rounded-lg text-xs text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 transition"
                             >
                               Cancel
                             </button>
@@ -629,7 +629,7 @@ export default function AuditHistoryModal({
                             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl transition ${
                               isClaimed
                                 ? 'text-amber-300 bg-amber-500/20 border border-amber-500/30'
-                                : 'text-gray-400 hover:text-amber-300 bg-white/5 hover:bg-white/10'
+                                : 'text-gray-300 hover:text-amber-300 bg-white/5 hover:bg-white/10'
                             }`}
                             title={isClaimed ? 'Unclaim as My Portfolio' : 'Claim as My Portfolio'}
                           >
@@ -641,7 +641,7 @@ export default function AuditHistoryModal({
                         <button
                           type="button"
                           onClick={() => handleDelete(entry.id, entry.username)}
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                          className="p-1.5 rounded-lg text-gray-300 hover:text-rose-400 hover:bg-rose-500/10 transition"
                           title="Delete this audit record"
                         >
                           <Trash2 className="w-4 h-4" />

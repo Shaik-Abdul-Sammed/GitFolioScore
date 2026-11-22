@@ -6,20 +6,20 @@ import { detectLicense, getBuildToolchain, generateReadmeMarkdown } from './proj
 import { calculatePercentile } from './score';
 
 const SYSTEM_PROMPT =
-  'You are an elite joint panel of 3 senior tech leaders evaluating a candidate: 1) A FAANG Hiring Manager (evaluating high-scale impact & architecture), 2) A Staff Software Engineer (evaluating code complexity, missing tests, and technical debt deductions), and 3) A Tech Recruiter (assessing ATS match and hiring readiness). Given a scored GitHub portfolio, produce exactly 3 prioritized actions each tied to a specific signal in the report, plus a 2-sentence shareable summary, an estimated time-to-hire in weeks (e.g. 4-12) accompanied by an explicit data-driven basis (timeToHireBasis). When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., \'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks\') in the timeToHireBasis field, a list of 4-8 missing ATS keywords, a predictive career trajectory, and a code complexity analysis with point deductions for missing descriptions/tests. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis?: string, atsMissingKeywords: string[], careerTrajectory?: string, codeComplexity?: {deduction: number, explanation: string}}.';
+  'You are an elite joint panel of 3 senior tech leaders evaluating a candidate: 1) A FAANG Hiring Manager (evaluating high-scale impact & architecture), 2) A Staff Software Engineer (evaluating code complexity, missing tests, and technical debt deductions), and 3) A Tech Recruiter (assessing ATS match and hiring readiness). Given a scored GitHub portfolio, produce exactly 3 prioritized actions each tied to a specific signal in the report, plus a 2-sentence shareable summary, an estimated time-to-hire in weeks (e.g. 4-12) accompanied by an explicit data-driven basis (timeToHireBasis). When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., \'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks\') in the timeToHireBasis field, a list of 4-8 missing ATS keywords, a predictive career trajectory, and a code complexity analysis with point deductions for missing descriptions/tests. CRITICAL CONTRADICTION & REPO-LEVEL EVIDENCE RULES: (1) Any deduction or critique for missing licenses, tests, or READMEs MUST explicitly name the affected repository (e.g., "Missing license in repo: <repo-name>", "Missing tests in repo: <repo-name>"). Never show generic deductions without naming the affected repository. In codeComplexity, the explanation must explicitly cite the affected repository names. (2) Check the candidate\'s scoreBreakdown percentages. If a category (like documentation or activity) scores above 85% of its maximum, you MUST NOT provide recommendations to improve that category; instead, you MUST explicitly acknowledge it as an established strength in your summary and actions. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis?: string, atsMissingKeywords: string[], careerTrajectory?: string, codeComplexity?: {deduction: number, explanation: string, affectedRepos?: string[]}}.';
 
 const ROAST_SYSTEM_PROMPT =
-  'You are a brutally honest, sarcastic senior engineer. Roast this developer\'s portfolio harshly but constructively, pointing out every missing README and dead project. When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., \'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks\') in the timeToHireBasis field. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis?: string, atsMissingKeywords: string[]}.';
+  'You are a brutally honest, sarcastic senior engineer. Roast this developer\'s portfolio harshly but constructively, pointing out dead projects and repository flaws. CRITICAL RULES: (1) Any deduction or critique for missing licenses, tests, or READMEs MUST explicitly name the affected repository (e.g., "Missing README in repo: <repo-name>"). Never show generic deductions. (2) If a category (like documentation or activity) scores above 85%, DO NOT roast or recommend improving that category; instead, acknowledge it as surprisingly solid. When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis in the timeToHireBasis field. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis?: string, atsMissingKeywords: string[], codeComplexity?: {deduction: number, explanation: string, affectedRepos?: string[]}}.';
 
 const PERSONA_PROMPTS = {
   'Friendly Mentor':
-    'You are an encouraging, experienced software engineering mentor. Help this developer level up their portfolio with empathetic, constructive, highly practical guidance. When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., \'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks\') in the timeToHireBasis field. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis: string, atsMissingKeywords: string[]}.',
+    'You are an encouraging, experienced software engineering mentor. Help this developer level up their portfolio with empathetic, constructive, highly practical guidance. CRITICAL RULES: (1) Any critique or deduction for missing licenses, tests, or READMEs MUST explicitly name the affected repository (e.g., "Missing license in repo: <repo-name>"). (2) If a category scores above 85%, celebrate it as a major strength and do NOT recommend improving it. State the formula/basis in timeToHireBasis. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis: string, atsMissingKeywords: string[], codeComplexity?: {deduction: number, explanation: string, affectedRepos?: string[]}}.',
   'Strict FAANG Recruiter':
-    'You are an elite, highly demanding FAANG staff technical recruiter. You evaluate candidates with uncompromising standards around high-scale system design, code quality, testing rigor, and documentation. When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., \'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks\') in the timeToHireBasis field. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis: string, atsMissingKeywords: string[]}.',
+    'You are an elite, highly demanding FAANG staff technical recruiter. You evaluate candidates with uncompromising standards around high-scale system design, code quality, testing rigor, and documentation. CRITICAL RULES: (1) Any deduction for missing licenses, tests, or READMEs MUST explicitly cite the affected repository by name. (2) If a category scores above 85%, explicitly acknowledge it as passing the bar and focus recommendations on lagging areas. State the formula/basis in timeToHireBasis. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis: string, atsMissingKeywords: string[], codeComplexity?: {deduction: number, explanation: string, affectedRepos?: string[]}}.',
   'Open Source Maintainer':
-    'You are a veteran open-source maintainer. You judge portfolios by architectural clarity, reproducible build setups, explicit licensing, contribution hygiene, and clean README standards. When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., \'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks\') in the timeToHireBasis field. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis: string, atsMissingKeywords: string[]}.',
+    'You are a veteran open-source maintainer. You judge portfolios by architectural clarity, reproducible build setups, explicit licensing, contribution hygiene, and clean README standards. CRITICAL RULES: (1) Any deduction for missing licenses, tests, or READMEs MUST explicitly cite the affected repository by name. (2) If a category scores above 85%, praise it as exemplary open-source hygiene and do not suggest improving it. State the formula/basis in timeToHireBasis. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis: string, atsMissingKeywords: string[], codeComplexity?: {deduction: number, explanation: string, affectedRepos?: string[]}}.',
   'Tough FAANG Hiring Manager':
-    'You are a tough FAANG Hiring Manager conducting a harsh technical review. Simulate grilling the candidate on their repo choices, missing tests, poor documentation, and lack of system design. Be brutally honest but constructive. When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., \'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks\') in the timeToHireBasis field. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis: string, atsMissingKeywords: string[]}.',
+    'You are a tough FAANG Hiring Manager conducting a harsh technical review. Simulate grilling the candidate on their repo choices, missing tests, poor documentation, and lack of system design. CRITICAL RULES: (1) Any deduction for missing licenses, tests, or READMEs MUST explicitly name the affected repository. (2) If a category scores above 85%, acknowledge it as meeting the bar and grill them only on lagging areas. State the formula/basis in timeToHireBasis. Return ONLY valid JSON: {summary, actions:[{action, rationale}], shareText, timeToHireWeeks: number, timeToHireBasis: string, atsMissingKeywords: string[], codeComplexity?: {deduction: number, explanation: string, affectedRepos?: string[]}}.',
 };
 
 export { PERSONA_PROMPTS };
@@ -80,8 +80,10 @@ export async function initAnnaSDK() {
             if (mod && mod.AnnaAppRuntime) {
               const rt = await mod.AnnaAppRuntime.connect({ windowUuid: wid, token });
               window.anna = rt;
-              // eslint-disable-next-line no-console
-              console.log('[Anna Bridge] Successfully connected to AnnaAppRuntime!');
+              if (process.env.NODE_ENV !== 'test') {
+                // eslint-disable-next-line no-console
+                console.log('[Anna Bridge] Successfully connected to AnnaAppRuntime!');
+              }
               return rt;
             }
           } catch {
@@ -89,9 +91,8 @@ export async function initAnnaSDK() {
           }
         }
       }
-    } catch (err) {
-      // eslint-disable-next-line no-console
-      console.warn('[Anna Bridge] AnnaAppRuntime dynamic connect skipped/failed:', err?.message || err);
+    } catch {
+      // AnnaAppRuntime dynamic connect skipped when running standalone outside Anna OS
     }
 
     return window.anna || null;
@@ -200,8 +201,10 @@ export async function waitForAnna(timeoutMs = 15000) {
     return finalCheck;
   }
 
-  // eslint-disable-next-line no-console
-  console.info('[Anna Bridge] Anna AI Host API (window.anna.llm.complete) not present in current environment.');
+  if (process.env.NODE_ENV !== 'test') {
+    // eslint-disable-next-line no-console
+    console.info('[Anna Bridge] Anna AI Host API (window.anna.llm.complete) not present in current environment.');
+  }
 
   const error = new Error('Anna Host API (window.anna.llm.complete) is not available.');
   error.code = 'API_UNAVAILABLE';
@@ -413,6 +416,21 @@ export async function generateAdvice(report, targetRole = '', options = {}) {
       activeSystemPrompt = PERSONA_PROMPTS[options.persona];
     }
 
+    // Calculate category percentages and established strengths (>= 85%) to prevent contradictions
+    const maxScores = { profile: 15, repoQuality: 25, activity: 20, impact: 20, diversity: 10, docs: 10 };
+    const categoryScoresPercent = {};
+    const strongCategories = [];
+    if (report.scoreBreakdown) {
+      for (const [cat, val] of Object.entries(report.scoreBreakdown)) {
+        const max = maxScores[cat] || 10;
+        const pct = Math.round(((val ?? 0) / max) * 100);
+        categoryScoresPercent[cat] = `${pct}% (${val}/${max})`;
+        if (pct >= 85) {
+          strongCategories.push(cat);
+        }
+      }
+    }
+
     // Build condensed report payload to avoid context bloat
     const condensedReport = {
       username: report.profile?.login,
@@ -421,6 +439,8 @@ export async function generateAdvice(report, targetRole = '', options = {}) {
       overallScore: report.score,
       percentileRanking: calculatePercentile(report.score),
       scoreBreakdown: report.scoreBreakdown,
+      categoryScoresPercent,
+      establishedStrengths: strongCategories,
       topStrengths: report.strengths?.slice(0, 4),
       topRedFlags: report.redFlags?.slice(0, 4),
       topSuggestions: report.suggestions?.slice(0, 4),
@@ -430,13 +450,26 @@ export async function generateAdvice(report, targetRole = '', options = {}) {
         stars: r.stars ?? r.stargazers_count ?? 0,
         forks: r.forks ?? r.forks_count ?? 0,
         language: r.language,
-        hasReadme: r.hasReadme,
+        hasReadme: Boolean(r.hasReadme),
+        hasLicense: Boolean(r.hasLicense || r.license),
+        hasCI: Boolean(r.hasCI || r.has_ci),
+        hasDescription: Boolean(r.description),
       })),
     };
 
-    const userPrompt = `Target Role: ${targetRole || 'Software Engineer'}\nRoast Mode: ${
-      options?.roastMode ? 'ACTIVE (harsh, sarcastic, constructive)' : 'OFF'
-    }\nPercentile Ranking: ${calculatePercentile(report.score)}\nImportant Requirement: When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., 'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks') in timeToHireBasis.\n\nPortfolio Report Data:\n${JSON.stringify(condensedReport, null, 2)}`;
+    const userPrompt = `Target Role: ${targetRole || 'Software Engineer'}
+Roast Mode: ${options?.roastMode ? 'ACTIVE (harsh, sarcastic, constructive)' : 'OFF'}
+Percentile Ranking: ${calculatePercentile(report.score)}
+Category Scores: ${JSON.stringify(categoryScoresPercent)}
+Established Strengths (>= 85%): ${strongCategories.length > 0 ? strongCategories.join(', ') : 'None'}
+
+CRITICAL AUDIT & CONTRADICTION CONSTRAINTS:
+1. REPO-LEVEL EVIDENCE: Any critique or deduction for missing licenses, tests, or READMEs MUST explicitly name the affected repository (e.g., "Missing license in repo: <repo-name>", "Missing tests in repo: <repo-name>"). Never state generic deductions.
+2. 85% BENCHMARK RULE: If a category scores above 85% of its maximum (such as ${strongCategories.join(', ') || 'none'}), the AI MUST NOT provide recommendations to improve that category; instead, you MUST explicitly acknowledge it as an established strength. Focus all 3 prioritized actions strictly on categories scoring below 85%.
+3. When predicting time-to-hire or readiness, you MUST explicitly state the formula or basis (e.g., 'Basis: Score > 80, 5+ active repos, modern tech stack = Estimated 2-4 weeks') in timeToHireBasis.
+
+Portfolio Report Data:
+${JSON.stringify(condensedReport, null, 2)}`;
 
     const startTime = Date.now();
     const maxTotalBudget = 45000;
@@ -466,9 +499,23 @@ export async function generateAdvice(report, targetRole = '', options = {}) {
       options?.signal
     );
 
+    const sanitizeAdvice = (parsed) => {
+      if (!parsed) return parsed;
+      if (strongCategories.includes('docs') && Array.isArray(parsed.actions)) {
+        parsed.actions = parsed.actions.filter((a) => !/readme|documentation|license/i.test(a.action || ''));
+        if (parsed.actions.length < 3) {
+          parsed.actions.push({
+            action: 'Deploy automated test suites and CI/CD pipelines across flagship repositories',
+            rationale: 'Solidifies code complexity standards and production-grade engineering readiness.',
+          });
+        }
+      }
+      return parsed;
+    };
+
     const rawText = response?.content?.text || response?.text || (typeof response === 'string' ? response : '');
     try {
-      return extractJSON(rawText);
+      return sanitizeAdvice(extractJSON(rawText));
     } catch {
       // First parse failed — retry once with remaining time budget
       const elapsed = Date.now() - startTime;
@@ -503,7 +550,7 @@ export async function generateAdvice(report, targetRole = '', options = {}) {
         options?.signal
       );
 
-      return extractJSON(retryResponse?.content?.text || retryResponse?.text || (typeof retryResponse === 'string' ? retryResponse : ''));
+      return sanitizeAdvice(extractJSON(retryResponse?.content?.text || retryResponse?.text || (typeof retryResponse === 'string' ? retryResponse : '')));
     }
   } catch (err) {
     throw handleLLMError(err);
@@ -1284,19 +1331,33 @@ export async function explainScoreAndCareerStrategy(report, targetRole = 'Fullst
       return fallback;
     }
 
+    const maxScores = { profile: 15, repoQuality: 25, activity: 20, impact: 20, diversity: 10, docs: 10 };
+    const strongCategories = [];
+    if (report.scoreBreakdown) {
+      for (const [cat, val] of Object.entries(report.scoreBreakdown)) {
+        const max = maxScores[cat] || 10;
+        if (Math.round(((val ?? 0) / max) * 100) >= 85) {
+          strongCategories.push(cat);
+        }
+      }
+    }
+
     const condensed = {
       username: report.profile?.login,
       score: report.score,
       percentile: calculatePercentile(report.score),
       targetRole: targetRole || 'Fullstack Engineer',
       scoreBreakdown: report.scoreBreakdown,
+      establishedStrengths: strongCategories,
       languages: report.mostUsedLanguages?.slice(0, 5),
       topRepos: report.topRepos?.slice(0, 4).map((r) => ({
         name: r.name,
         stars: r.stars ?? r.stargazers_count ?? 0,
         forks: r.forks ?? r.forks_count ?? 0,
         language: r.language,
-        hasReadme: r.hasReadme,
+        hasReadme: Boolean(r.hasReadme),
+        hasLicense: Boolean(r.hasLicense || r.license),
+        hasCI: Boolean(r.hasCI || r.has_ci),
         description: r.description,
       })),
     };
@@ -1306,6 +1367,10 @@ Explain why this developer received a score of ${report.score}/100 (${calculateP
 
 Candidate Portfolio Data:
 ${JSON.stringify(condensed, null, 2)}
+
+CRITICAL AUDIT & CONTRADICTION CONSTRAINTS:
+1. REPO-LEVEL EVIDENCE: Any critique or deduction for missing licenses, tests, or READMEs MUST explicitly cite the affected repository by name (e.g., "Missing license in repo: <repo-name>"). Never state generic deductions.
+2. 85% BENCHMARK RULE: If a category scores above 85% of its maximum (established strengths: ${strongCategories.join(', ') || 'none'}), DO NOT provide improvement steps for that pillar in the improvementRoadmap; acknowledge it as Strong in pillarAnalysis and focus roadmap steps exclusively on lagging pillars.
 
 Return ONLY valid JSON matching this schema:
 {

@@ -106,7 +106,7 @@ export function PortfolioSiteGeneratorModal({ username, profile = {}, topRepos =
           </div>
           <div>
             <h4 className="font-bold text-white text-sm">Instant Portfolio Website Generator</h4>
-            <p className="text-[11px] text-gray-400">Zero-dependency, standalone responsive HTML &amp; CSS site</p>
+            <p className="text-[11px] text-gray-300">Zero-dependency, standalone responsive HTML &amp; CSS site</p>
           </div>
         </div>
         <div className="flex gap-1.5">
@@ -134,7 +134,7 @@ export function PortfolioSiteGeneratorModal({ username, profile = {}, topRepos =
           type="button"
           onClick={() => setActiveTab('code')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition ${
-            activeTab === 'code' ? 'bg-indigo-500 text-white' : 'text-gray-400 hover:text-white'
+            activeTab === 'code' ? 'bg-indigo-500 text-white' : 'text-gray-300 hover:text-white'
           }`}
         >
           Raw HTML &amp; CSS Source
@@ -143,7 +143,7 @@ export function PortfolioSiteGeneratorModal({ username, profile = {}, topRepos =
           type="button"
           onClick={() => setActiveTab('preview')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition ${
-            activeTab === 'preview' ? 'bg-indigo-500 text-white' : 'text-gray-400 hover:text-white'
+            activeTab === 'preview' ? 'bg-indigo-500 text-white' : 'text-gray-300 hover:text-white'
           }`}
         >
           Interactive Preview
@@ -268,7 +268,7 @@ Building ${selectedRepo} reinforced that clean software architecture is an itera
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Deep-Dive Engineering Case Study Generator</h4>
-          <p className="text-[11px] text-gray-400">Turn your code into a 500-word blog post for HackerNews or Substack</p>
+          <p className="text-[11px] text-gray-300">Turn your code into a 500-word blog post for HackerNews or Substack</p>
         </div>
       </div>
 
@@ -370,7 +370,7 @@ ${topRepos.slice(0, 3).map((r) => `- [**${r.name}**](https://github.com/${userna
           </div>
           <div>
             <h4 className="font-bold text-white text-sm">GitHub Profile README Generator</h4>
-            <p className="text-[11px] text-gray-400">Custom README for your special <code className="text-indigo-300 font-mono">{username}/{username}</code> repo</p>
+            <p className="text-[11px] text-gray-300">Custom README for your special <code className="text-indigo-300 font-mono">{username}/{username}</code> repo</p>
           </div>
         </div>
         <button
@@ -431,7 +431,7 @@ export function DevPersonaModal({ username, score, topRepos = [], languages = []
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Developer Persona &amp; Archetype Quiz</h4>
-          <p className="text-[11px] text-gray-400">Classified using commit cadences, language mix &amp; portfolio score</p>
+          <p className="text-[11px] text-gray-300">Classified using commit cadences, language mix &amp; portfolio score</p>
         </div>
       </div>
 
@@ -454,7 +454,7 @@ export function DevPersonaModal({ username, score, topRepos = [], languages = []
         <div className="grid grid-cols-2 gap-2 pt-2 text-xs font-mono">
           {Object.entries(assigned.stats).map(([k, v]) => (
             <div key={k} className="p-2 rounded-lg bg-black/40 border border-white/5 flex items-center justify-between">
-              <span className="text-gray-400">{k}</span>
+              <span className="text-gray-300">{k}</span>
               <span className="text-indigo-300 font-bold">{v} / 100</span>
             </div>
           ))}
@@ -553,7 +553,7 @@ Output ONLY valid JSON:
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">ATS Resume Bullet Scanner &amp; Quantifier</h4>
-          <p className="text-[11px] text-gray-400">Eliminate passive verbs &amp; convert tasks into quantified engineering metrics</p>
+          <p className="text-[11px] text-gray-300">Eliminate passive verbs &amp; convert tasks into quantified engineering metrics</p>
         </div>
       </div>
 

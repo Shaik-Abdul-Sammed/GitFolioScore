@@ -198,7 +198,7 @@ function ScoreExplainerModal({
                   {score}/100
                 </span>
               </div>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-300 font-medium">
                 Evaluation breakdown &amp; actionable score boosting strategy
               </p>
             </div>
@@ -227,7 +227,7 @@ function ScoreExplainerModal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="p-1.5 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -242,7 +242,7 @@ function ScoreExplainerModal({
             className={`px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5 transition ${
               activeTab === 'diagnosis'
                 ? 'bg-indigo-600 text-white shadow'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
+                : 'text-gray-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -255,7 +255,7 @@ function ScoreExplainerModal({
             className={`px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5 transition ${
               activeTab === 'alignment'
                 ? 'bg-indigo-600 text-white shadow'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
+                : 'text-gray-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Target className="w-3.5 h-3.5" />
@@ -268,7 +268,7 @@ function ScoreExplainerModal({
             className={`px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5 transition ${
               activeTab === 'roadmap'
                 ? 'bg-indigo-600 text-white shadow'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
+                : 'text-gray-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
@@ -281,7 +281,7 @@ function ScoreExplainerModal({
             className={`px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5 transition ${
               activeTab === 'project'
                 ? 'bg-indigo-600 text-white shadow'
-                : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'
+                : 'text-gray-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Code2 className="w-3.5 h-3.5" />
@@ -297,12 +297,12 @@ function ScoreExplainerModal({
               <p className="text-sm font-semibold text-indigo-200 font-gaming">
                 Analyzing scoring formula &amp; career benchmarks...
               </p>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-300">
                 Auditing algorithm deductions for <span className="text-indigo-300 font-bold">{activeRole}</span>
               </p>
             </div>
           ) : !explanation ? (
-            <div className="py-10 text-center text-xs text-gray-400">
+            <div className="py-10 text-center text-xs text-gray-300">
               No explanation available. Please retry.
             </div>
           ) : (
@@ -369,7 +369,7 @@ function ScoreExplainerModal({
                               />
                             </div>
 
-                            <p className="text-[11px] text-gray-400 leading-snug">
+                            <p className="text-[11px] text-gray-300 leading-snug font-medium">
                               {p.explanation}
                             </p>
                           </div>
@@ -500,7 +500,7 @@ function ScoreExplainerModal({
 
                     {/* Tech Stack badges */}
                     <div className="space-y-1">
-                      <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                      <span className="text-[11px] font-semibold text-gray-300 uppercase tracking-wider">
                         Recommended Stack:
                       </span>
                       <div className="flex flex-wrap gap-1.5 pt-1">
@@ -517,7 +517,7 @@ function ScoreExplainerModal({
 
                     {/* System Architecture */}
                     <div className="space-y-1 pt-1">
-                      <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                      <span className="text-[11px] font-semibold text-gray-300 uppercase tracking-wider">
                         System Architecture:
                       </span>
                       <p className="text-xs text-gray-200 leading-relaxed font-medium">

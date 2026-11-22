@@ -87,7 +87,7 @@ export function DependencyCheckerModal({ repos = [], onClose, onToast, onRewardX
           </div>
           <div>
             <h4 className="font-bold text-white text-sm">Dependency Vulnerability Checker</h4>
-            <p className="text-[11px] text-gray-400">Scanning package.json manifests for known CVE advisories</p>
+            <p className="text-[11px] text-gray-300">Scanning package.json manifests for known CVE advisories</p>
           </div>
         </div>
         <button
@@ -119,7 +119,7 @@ export function DependencyCheckerModal({ repos = [], onClose, onToast, onRewardX
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-white font-mono">{v.pkg}</span>
-                    <span className="text-[10px] text-gray-400">v{v.installed}</span>
+                    <span className="text-[10px] text-gray-300">v{v.installed}</span>
                     <span className="text-[10px] text-gray-500 font-mono">({v.repo})</span>
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
@@ -206,17 +206,17 @@ you may not use this file except in compliance with the License.`;
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Open Source License Checker &amp; Legal Hygiene</h4>
-          <p className="text-[11px] text-gray-400">Protect your intellectual property &amp; enable legal corporate adoption</p>
+          <p className="text-[11px] text-gray-300">Protect your intellectual property &amp; enable legal corporate adoption</p>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 text-center text-xs">
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">Licensed Repositories</span>
+          <span className="text-gray-300 block mb-0.5">Licensed Repositories</span>
           <span className="text-base font-bold text-emerald-400 font-mono">{compliantCount} / {repos.length || 1}</span>
         </div>
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">Missing License (Unprotected)</span>
+          <span className="text-gray-300 block mb-0.5">Missing License (Unprotected)</span>
           <span className="text-base font-bold text-amber-400 font-mono">{reposWithoutLicense.length} Repos</span>
         </div>
       </div>
@@ -287,7 +287,7 @@ export function BranchHygieneModal({ repos = [], onClose, onToast }) {
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Branch &amp; PR Hygiene Auditor</h4>
-          <p className="text-[11px] text-gray-400">Detect stale branches, unmerged PRs, and clean repository history</p>
+          <p className="text-[11px] text-gray-300">Detect stale branches, unmerged PRs, and clean repository history</p>
         </div>
       </div>
 
@@ -301,7 +301,7 @@ export function BranchHygieneModal({ repos = [], onClose, onToast }) {
                 <span className="text-white">{b.name}</span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-gray-400 text-[11px]">{b.age}</span>
+                <span className="text-gray-300 text-[11px]">{b.age}</span>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                   b.status === 'Merged' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'
                 }`}>
@@ -441,7 +441,7 @@ Output ONLY valid JSON:
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Senior Staff Engineer PR Review Simulator</h4>
-          <p className="text-[11px] text-gray-400">Strict architectural scrutiny on SQLi, Big-O, concurrency &amp; clean code</p>
+          <p className="text-[11px] text-gray-300">Strict architectural scrutiny on SQLi, Big-O, concurrency &amp; clean code</p>
         </div>
       </div>
 
@@ -538,17 +538,17 @@ export function ReadmeLinterModal({ topRepos = [] }) {
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Open Source README Hygiene Linter</h4>
-          <p className="text-[11px] text-gray-400">Auditing <span className="font-mono text-cyan-300 font-semibold">{targetRepo}</span> against GitHub top 1% documentation standards</p>
+          <p className="text-[11px] text-gray-300">Auditing <span className="font-mono text-cyan-300 font-semibold">{targetRepo}</span> against GitHub top 1% documentation standards</p>
         </div>
       </div>
 
       <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/60 border border-cyan-500/30">
         <div>
-          <span className="text-[10px] text-gray-400 uppercase font-gaming block">Documentation Grade</span>
+          <span className="text-[10px] text-gray-300 uppercase font-gaming block">Documentation Grade</span>
           <h5 className="text-xl font-black text-cyan-300 font-mono">{gradeScore} / 100</h5>
         </div>
         <div className="text-right">
-          <span className="text-[10px] text-gray-400 uppercase font-gaming block">Pillars Passed</span>
+          <span className="text-[10px] text-gray-300 uppercase font-gaming block">Pillars Passed</span>
           <span className="text-sm font-bold text-emerald-400 font-mono">{passCount} of {criteria.length} Checklist Items</span>
         </div>
       </div>
@@ -563,7 +563,7 @@ export function ReadmeLinterModal({ topRepos = [] }) {
             )}
             <div className="flex-1">
               <span className={`font-semibold ${c.pass ? 'text-white' : 'text-amber-300'}`}>{c.title}</span>
-              <p className="text-[11px] text-gray-400">{c.desc}</p>
+              <p className="text-[11px] text-gray-300">{c.desc}</p>
             </div>
             <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
               c.pass ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'

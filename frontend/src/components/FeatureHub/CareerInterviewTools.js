@@ -123,7 +123,7 @@ Output ONLY valid JSON:
           </div>
           <div>
             <h4 className="font-bold text-white text-sm">AI Technical Mock Interviewer</h4>
-            <p className="text-[11px] text-gray-400">Target Stack: <span className="text-indigo-400 font-semibold">{primaryLang}</span></p>
+            <p className="text-[11px] text-gray-300">Target Stack: <span className="text-indigo-400 font-semibold">{primaryLang}</span></p>
           </div>
         </div>
         <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono">
@@ -145,7 +145,7 @@ Output ONLY valid JSON:
           <div className="space-y-1.5">
             <label className="text-xs text-gray-300 font-medium flex items-center justify-between">
               <span>Your Technical Answer:</span>
-              <span className="text-[11px] text-gray-400 font-mono">{answers[currentStep].length} chars</span>
+              <span className="text-[11px] text-gray-300 font-mono">{answers[currentStep].length} chars</span>
             </label>
             <textarea
               rows={4}
@@ -165,7 +165,7 @@ Output ONLY valid JSON:
               type="button"
               disabled={currentStep === 0}
               onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
-              className="px-3.5 py-2 rounded-xl text-xs text-gray-400 hover:text-white disabled:opacity-30"
+              className="px-3.5 py-2 rounded-xl text-xs text-gray-300 hover:text-white disabled:opacity-30"
             >
               Previous
             </button>
@@ -200,11 +200,11 @@ Output ONLY valid JSON:
           )}
           <div className="flex items-center justify-between p-4 rounded-xl bg-slate-950/60 border border-indigo-500/30">
             <div>
-              <span className="text-[10px] text-gray-400 font-gaming uppercase tracking-wider block">Verdict</span>
+              <span className="text-[10px] text-gray-300 font-gaming uppercase tracking-wider block">Verdict</span>
               <h5 className="text-base font-black text-emerald-400 font-gaming">{evaluation.verdict}</h5>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-gray-400 font-gaming uppercase tracking-wider block">Score</span>
+              <span className="text-[10px] text-gray-300 font-gaming uppercase tracking-wider block">Score</span>
               <span className="text-xl font-black text-indigo-300 font-mono">{evaluation.score} / 10</span>
             </div>
           </div>
@@ -327,7 +327,7 @@ GitHub: https://github.com/${username}`;
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Tailored Engineering Cover Letter Generator</h4>
-          <p className="text-[11px] text-gray-400">Grounded in your real repositories and calculated score</p>
+          <p className="text-[11px] text-gray-300">Grounded in your real repositories and calculated score</p>
         </div>
       </div>
 
@@ -473,7 +473,7 @@ Cheers,
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">3 High-Conversion Cold Outreach Templates</h4>
-          <p className="text-[11px] text-gray-400">Optimized for 40%+ open rates with analyzed portfolio proof</p>
+          <p className="text-[11px] text-gray-300">Optimized for 40%+ open rates with analyzed portfolio proof</p>
         </div>
       </div>
 
@@ -482,7 +482,7 @@ Cheers,
           type="button"
           onClick={() => setActiveTab('manager')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition ${
-            activeTab === 'manager' ? 'bg-indigo-500 text-white' : 'text-gray-400 hover:text-white'
+            activeTab === 'manager' ? 'bg-indigo-500 text-white' : 'text-gray-300 hover:text-white'
           }`}
         >
           Engineering Manager
@@ -491,7 +491,7 @@ Cheers,
           type="button"
           onClick={() => setActiveTab('recruiter')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition ${
-            activeTab === 'recruiter' ? 'bg-indigo-500 text-white' : 'text-gray-400 hover:text-white'
+            activeTab === 'recruiter' ? 'bg-indigo-500 text-white' : 'text-gray-300 hover:text-white'
           }`}
         >
           Tech Recruiter
@@ -500,7 +500,7 @@ Cheers,
           type="button"
           onClick={() => setActiveTab('founder')}
           className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition ${
-            activeTab === 'founder' ? 'bg-indigo-500 text-white' : 'text-gray-400 hover:text-white'
+            activeTab === 'founder' ? 'bg-indigo-500 text-white' : 'text-gray-300 hover:text-white'
           }`}
         >
           Startup Founder
@@ -509,7 +509,7 @@ Cheers,
 
       <div className="space-y-2">
         <div className="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-[10px] text-gray-400 uppercase font-mono block">Subject Line:</span>
+          <span className="text-[10px] text-gray-300 uppercase font-mono block">Subject Line:</span>
           <span className="text-xs font-semibold text-indigo-300">{current.subject}</span>
         </div>
         <div className="p-4 rounded-xl bg-slate-950/80 border border-white/10 max-h-56 overflow-y-auto">
@@ -546,7 +546,7 @@ export function SalaryEstimatorModal({ score, languages = [], onClose }) {
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">Market Salary &amp; Equity Band Estimator</h4>
-          <p className="text-[11px] text-gray-400">Based on GitHub portfolio complexity, code velocity &amp; stack rarity</p>
+          <p className="text-[11px] text-gray-300">Based on GitHub portfolio complexity, code velocity &amp; stack rarity</p>
         </div>
       </div>
 
@@ -555,7 +555,7 @@ export function SalaryEstimatorModal({ score, languages = [], onClose }) {
           Estimated Base Compensation Band (US Remote / Tier 1)
         </span>
         <h3 className="text-2xl font-black text-white font-mono">
-          ${(baseSalary / 1000).toFixed(0)}k – ${(highSalary / 1000).toFixed(0)}k <span className="text-xs text-gray-400 font-sans font-normal">/ year</span>
+          ${(baseSalary / 1000).toFixed(0)}k – ${(highSalary / 1000).toFixed(0)}k <span className="text-xs text-gray-300 font-sans font-normal">/ year</span>
         </h3>
         <p className="text-xs text-emerald-300 font-medium">
           + ${(equityBand / 1000).toFixed(0)}k/yr estimated annual equity grant
@@ -564,11 +564,11 @@ export function SalaryEstimatorModal({ score, languages = [], onClose }) {
 
       <div className="grid grid-cols-2 gap-3 text-xs">
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">European Tech Hubs</span>
+          <span className="text-gray-300 block mb-0.5">European Tech Hubs</span>
           <span className="font-bold text-white font-mono">€{Math.round(baseSalary * 0.72 / 1000)}k – €{Math.round(highSalary * 0.75 / 1000)}k</span>
         </div>
         <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
-          <span className="text-gray-400 block mb-0.5">SF Bay Area / NYC Local</span>
+          <span className="text-gray-300 block mb-0.5">SF Bay Area / NYC Local</span>
           <span className="font-bold text-white font-mono">${Math.round(baseSalary * 1.15 / 1000)}k – ${Math.round(highSalary * 1.2 / 1000)}k</span>
         </div>
       </div>
@@ -617,7 +617,7 @@ Result: ${story.result}`;
         </div>
         <div>
           <h4 className="font-bold text-white text-sm">STAR Method Behavioral Interview Builder</h4>
-          <p className="text-[11px] text-gray-400">Situation · Task · Action · Result mapped directly from your top repositories</p>
+          <p className="text-[11px] text-gray-300">Situation · Task · Action · Result mapped directly from your top repositories</p>
         </div>
       </div>
 

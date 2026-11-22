@@ -138,7 +138,7 @@ function ExportPreviewModal({
                   {isPdf ? 'PDF DOCUMENT' : 'PNG SCORECARD'}
                 </span>
               </div>
-              <p className="text-xs text-gray-400 truncate max-w-sm">
+              <p className="text-xs text-gray-300 truncate max-w-sm">
                 File: <span className="font-mono text-gray-300">{fileName}</span>
               </p>
             </div>
@@ -148,7 +148,7 @@ function ExportPreviewModal({
             type="button"
             onClick={handleClose}
             aria-label="Close preview"
-            className="p-1.5 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition"
+            className="p-1.5 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition"
           >
             <X className="w-5 h-5" />
           </button>

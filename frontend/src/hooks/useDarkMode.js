@@ -2,8 +2,12 @@ import { useEffect, useState } from 'react';
 
 export default function useDarkMode() {
   const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem('dark_mode');
-    return saved ? JSON.parse(saved) : false;
+    try {
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('dark_mode') : null;
+      return saved ? JSON.parse(saved) : false;
+    } catch {
+      return false;
+    }
   });
 
   useEffect(() => {
@@ -12,7 +16,13 @@ export default function useDarkMode() {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    localStorage.setItem('dark_mode', JSON.stringify(dark));
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('dark_mode', JSON.stringify(dark));
+      }
+    } catch {
+      // storage blocked in sandbox
+    }
   }, [dark]);
 
   return [dark, setDark];

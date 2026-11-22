@@ -59,8 +59,12 @@ function VoiceOfGodAudio({ username, score, advice }) {
     utterance.onend = () => setIsPlaying(false);
     utterance.onerror = () => setIsPlaying(false);
 
-    synthRef.current.speak(utterance);
-    setIsPlaying(true);
+    try {
+      synthRef.current.speak(utterance);
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
   };
 
   if (!supported) return null;

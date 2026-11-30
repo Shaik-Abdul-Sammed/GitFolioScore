@@ -19,7 +19,7 @@ const RANK_ICON = (rank) => {
   if (rank === 0) return <Trophy className="w-4 h-4 text-amber-400" />;
   if (rank === 1) return <Medal className="w-4 h-4 text-slate-300" />;
   if (rank === 2) return <Medal className="w-4 h-4 text-amber-700" />;
-  return <span className="text-xs font-bold text-gray-500">#{rank + 1}</span>;
+  return <span className="text-xs font-bold text-slate-300">#{rank + 1}</span>;
 };
 
 function MessageModal({ username, repos, onClose }) {
@@ -87,7 +87,7 @@ function MessageModal({ username, repos, onClose }) {
               AI Connection Request · <span className="text-indigo-400">@{username}</span>
             </h4>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
+          <button onClick={onClose} className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -164,13 +164,13 @@ function Leaderboard({ currentUsername, currentScore, currentRepos }) {
             Leaderboard & Network
           </h3>
         </div>
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-white/5 border border-white/10">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-900 border border-slate-700">
           {[['leaderboard', 'Leaderboard'], ['network', 'My Network']].map(([id, label]) => (
             <button
               key={id}
               onClick={() => setTab(id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                tab === id ? 'bg-indigo-500 text-white shadow' : 'text-gray-400 hover:text-white'
+                tab === id ? 'bg-indigo-500 text-white shadow' : 'text-slate-300 hover:text-white'
               }`}
             >
               {label}
@@ -185,8 +185,8 @@ function Leaderboard({ currentUsername, currentScore, currentRepos }) {
         </div>
       ) : tab === 'leaderboard' ? (
         entries.length === 0 ? (
-          <div className="py-8 text-center text-sm text-gray-400">
-            <Trophy className="w-8 h-8 mx-auto mb-2 text-gray-600" />
+          <div className="py-8 text-center text-sm text-slate-200">
+            <Trophy className="w-8 h-8 mx-auto mb-2 text-slate-400" />
             <p>No entries yet. Analyze a GitHub profile to start the leaderboard!</p>
           </div>
         ) : (
@@ -196,8 +196,8 @@ function Leaderboard({ currentUsername, currentScore, currentRepos }) {
                 key={entry.username}
                 className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
                   entry.username.toLowerCase() === currentUsername?.toLowerCase()
-                    ? 'border-indigo-500/40 bg-indigo-500/5'
-                    : 'border-white/8 bg-white/3 hover:bg-white/5'
+                    ? 'border-indigo-500/40 bg-indigo-500/10'
+                    : 'border-slate-800 bg-slate-900/80 hover:bg-slate-800'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -213,7 +213,7 @@ function Leaderboard({ currentUsername, currentScore, currentRepos }) {
                       @{entry.username}
                     </a>
                     {entry.languages?.length > 0 && (
-                      <p className="text-[10px] text-gray-500 mt-0.5">
+                      <p className="text-[10px] text-slate-300 font-medium mt-0.5">
                         {entry.languages.slice(0, 3).map((l) => l.lang || l.name || l).join(' · ')}
                       </p>
                     )}
@@ -231,7 +231,7 @@ function Leaderboard({ currentUsername, currentScore, currentRepos }) {
                     className={`p-1.5 rounded-lg border transition text-xs ${
                       isInNetwork(entry.username)
                         ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
-                        : 'border-white/15 bg-white/5 text-gray-400 hover:text-white hover:bg-white/10'
+                        : 'border-slate-700 bg-slate-800 text-slate-200 hover:text-white hover:bg-slate-700'
                     }`}
                     title={isInNetwork(entry.username) ? 'Remove from Network' : 'Add to Network'}
                   >
@@ -244,8 +244,8 @@ function Leaderboard({ currentUsername, currentScore, currentRepos }) {
         )
       ) : (
         network.length === 0 ? (
-          <div className="py-8 text-center text-sm text-gray-400">
-            <Users2 className="w-8 h-8 mx-auto mb-2 text-gray-600" />
+          <div className="py-8 text-center text-sm text-slate-200">
+            <Users2 className="w-8 h-8 mx-auto mb-2 text-slate-400" />
             <p>Your network is empty. Add developers from the Leaderboard!</p>
           </div>
         ) : (
@@ -253,7 +253,7 @@ function Leaderboard({ currentUsername, currentScore, currentRepos }) {
             {network.map((conn) => (
               <div
                 key={conn.username}
-                className="flex items-center justify-between p-3 rounded-xl border border-white/8 bg-white/3 hover:bg-white/5 transition"
+                className="flex items-center justify-between p-3 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 transition"
               >
                 <div className="flex items-center gap-3">
                   <img
@@ -273,7 +273,7 @@ function Leaderboard({ currentUsername, currentScore, currentRepos }) {
                       @{conn.username}
                     </a>
                     {conn.score != null && (
-                      <p className="text-[10px] text-gray-500">Score: {conn.score}</p>
+                      <p className="text-[10px] text-slate-300 font-medium">Score: {conn.score}</p>
                     )}
                   </div>
                 </div>

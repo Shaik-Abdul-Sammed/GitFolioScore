@@ -180,7 +180,7 @@ function OpenToWorkBanner({ username = 'developer', score = 88, profile = {}, re
 
       {/* Live Responsive Visual Preview */}
       <div className="space-y-2">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
           LinkedIn Banner Preview (1584 x 396 Aspect Ratio)
         </div>
 
@@ -195,7 +195,7 @@ function OpenToWorkBanner({ username = 'developer', score = 88, profile = {}, re
               <h4 className="text-xl sm:text-2xl font-black text-white tracking-tight">
                 {safeProfile.name || `@${username}`}
               </h4>
-              <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+              <p className="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">
                 {roleTitle}
               </p>
             </div>
@@ -204,17 +204,17 @@ function OpenToWorkBanner({ username = 'developer', score = 88, profile = {}, re
               {languagesText}
             </div>
 
-            <div className="text-[11px] font-mono text-gray-500 pt-1">
+            <div className="text-[11px] font-mono text-slate-400 font-medium pt-1">
               github.com/{username} • anna.partners/apps/gitfolioscore
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col justify-center min-w-[200px] text-center md:text-right">
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-700 backdrop-blur-md flex flex-col justify-center min-w-[200px] text-center md:text-right">
             <div className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
               ⚡ GitFolioScore Audit
             </div>
             <div className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300 mt-1">
-              {score}<span className="text-sm font-normal text-gray-400"> / 100 max</span>
+              {score}<span className="text-sm font-normal text-slate-300"> / 100 max</span>
             </div>
             <div className="text-xs font-bold text-emerald-400 mt-1">
               {calculatePercentile(score)} Developer

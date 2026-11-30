@@ -164,13 +164,13 @@ function LanguageChart({ languages, repos, showEmptyState = true }) {
         </div>
 
         {/* View toggle */}
-        <div className="flex items-center p-1 rounded-xl bg-white/5 border border-white/10 text-xs font-medium">
+        <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-700 text-xs font-medium">
           <button
             onClick={() => setChartMode('radar')}
             className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all ${
               chartMode === 'radar'
                 ? 'bg-indigo-600 text-white shadow'
-                : 'text-gray-400 hover:text-white'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             <RadarIcon className="w-3.5 h-3.5" />
@@ -181,7 +181,7 @@ function LanguageChart({ languages, repos, showEmptyState = true }) {
             className={`flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all ${
               chartMode === 'donut'
                 ? 'bg-indigo-600 text-white shadow'
-                : 'text-gray-400 hover:text-white'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             <PieIcon className="w-3.5 h-3.5" />
@@ -265,8 +265,8 @@ function LanguageChart({ languages, repos, showEmptyState = true }) {
         <p className="text-gray-300 leading-relaxed">
           <span className="text-indigo-200 font-semibold">Trending in 2026:</span> Rust, Go, AI Agent SDKs, TypeScript.
         </p>
-        <p className="text-gray-400 mt-1">
-          <span className="text-gray-300 font-semibold">Your Stack:</span> {donutData.slice(0, 3).map((d) => d.name).join(', ') || 'General'}.{' '}
+        <p className="text-slate-300 mt-1 font-medium leading-relaxed">
+          <span className="text-white font-semibold">Your Stack:</span> {donutData.slice(0, 3).map((d) => d.name).join(', ') || 'General'}.{' '}
           <span className="text-amber-300 font-semibold">Recommendation:</span>{' '}
           {donutData.some((d) => d.name === 'JavaScript' || d.name === 'TypeScript')
             ? 'Learn Rust or Go for high-throughput distributed systems & infrastructure.'

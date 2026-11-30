@@ -170,7 +170,7 @@ function FriendCompareInput({ value, onChange, onSelect, onSubmit, onClear, disa
       </div>
 
       <input
-        className="w-full pl-11 pr-16 py-3 rounded-xl text-white placeholder-purple-200/50 bg-white/10 border border-white/20 backdrop-blur-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-400 focus:shadow-[0_0_15px_rgba(168,85,247,0.35)] transition-all duration-200"
+        className="w-full pl-11 pr-16 py-3 rounded-xl text-white placeholder-slate-300 font-medium bg-slate-900 border border-slate-600 backdrop-blur-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-400 focus:shadow-[0_0_15px_rgba(168,85,247,0.35)] transition-all duration-200"
         type="text"
         placeholder="Friend's username (e.g. gaearon)..."
         value={value}
@@ -195,7 +195,7 @@ function FriendCompareInput({ value, onChange, onSelect, onSubmit, onClear, disa
           <button
             type="button"
             onClick={handleClear}
-            className="p-1 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition"
+            className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-slate-800 transition"
             aria-label="Clear friend input"
             title="Clear"
           >
@@ -238,13 +238,13 @@ function FriendCompareInput({ value, onChange, onSelect, onSubmit, onClear, disa
                   @{user.login}
                 </span>
                 {user.name && (
-                  <span className="text-[11px] text-gray-400 truncate">
+                  <span className="text-[11px] text-slate-300 truncate">
                     {user.name}
                   </span>
                 )}
               </div>
               {user.type === 'Organization' && (
-                <span className="ml-auto text-[10px] text-gray-400 bg-gray-800 px-2 py-0.5 rounded-full border border-gray-700">
+                <span className="ml-auto text-[10px] text-slate-200 bg-gray-800 px-2 py-0.5 rounded-full border border-gray-700 font-medium">
                   org
                 </span>
               )}

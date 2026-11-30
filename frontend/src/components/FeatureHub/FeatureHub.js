@@ -199,13 +199,13 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap flex-shrink-0 border ${
                   isActive
                     ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white border-indigo-400 shadow-lg shadow-indigo-500/25'
-                    : 'bg-slate-900/80 border-white/10 text-gray-300 hover:text-white hover:bg-white/10'
+                    : 'bg-slate-900/80 border-slate-700 text-slate-200 hover:text-white hover:bg-slate-800'
                 }`}
               >
                 <span>{tab.icon}</span>
                 <span>{tab.label}</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-black/30 text-gray-300'
+                  isActive ? 'bg-white/20 text-white' : 'bg-black/30 text-slate-200'
                 }`}>
                   {tab.count}
                 </span>
@@ -221,7 +221,7 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
           <div
             key={tool.id}
             onClick={() => setActiveModalId(tool.id)}
-            className="p-5 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-indigo-400/50 transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer group flex flex-col justify-between manga-halftone-card"
+            className="p-5 rounded-2xl bg-slate-900 border border-slate-700 hover:border-indigo-400/50 transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer group flex flex-col justify-between manga-halftone-card"
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
@@ -231,7 +231,7 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
                 >
                   {tool.icon}
                 </div>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-indigo-300 font-mono">
+                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-indigo-300 font-mono">
                   {tool.badge}
                 </span>
               </div>
@@ -241,7 +241,7 @@ function FeatureHub({ data, username, topRepos = [], languages = [], onToast, on
                   <span>{tool.title}</span>
                   <ChevronRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-indigo-400" />
                 </h4>
-                <p className="text-xs text-gray-300 leading-relaxed mt-1 line-clamp-2 font-medium">
+                <p className="text-xs text-slate-200 leading-relaxed mt-1 line-clamp-2 font-medium">
                   {tool.desc}
                 </p>
               </div>

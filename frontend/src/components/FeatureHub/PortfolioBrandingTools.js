@@ -444,7 +444,7 @@ export function DevPersonaModal({ username, score, topRepos = [], languages = []
             CLASSIFIED ARCHETYPE
           </span>
           <h3 className="text-xl font-black text-white font-gaming mt-0.5">{assigned.title}</h3>
-          <p className="text-xs text-indigo-200/80 font-medium">{assigned.subtitle}</p>
+          <p className="text-xs text-indigo-100 font-semibold">{assigned.subtitle}</p>
         </div>
 
         <p className="text-xs italic text-gray-300 bg-black/30 p-2.5 rounded-xl border border-white/10">

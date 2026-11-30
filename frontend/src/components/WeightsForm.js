@@ -91,7 +91,7 @@ function WeightsForm({ weights, setWeights, dark = true, isModal = false, onClos
             <h3 className="font-bold text-sm text-white tracking-tight">
               Custom Scoring Weights
             </h3>
-            <p className="text-[11px] text-gray-400">
+            <p className="text-[11px] text-slate-300 font-medium">
               RPG Character Stat Allocation Screen
             </p>
           </div>
@@ -111,7 +111,7 @@ function WeightsForm({ weights, setWeights, dark = true, isModal = false, onClos
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
               aria-label="Close weights modal"
             >
               <X className="w-4 h-4" />
@@ -175,7 +175,7 @@ function WeightsForm({ weights, setWeights, dark = true, isModal = false, onClos
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-gray-300 hover:text-white hover:bg-white/10 transition border border-white/10 active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-slate-800 transition border border-slate-700 active:scale-95"
             title="Reset weights to default: 15, 25, 20, 20, 10, 10"
           >
             <RotateCcw className="w-3.5 h-3.5" />

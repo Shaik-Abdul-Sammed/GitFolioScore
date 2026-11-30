@@ -212,7 +212,7 @@ function PortfolioWebGraph({ repos = [], languages = [] }) {
         </div>
 
         {/* Legend */}
-        <div className="flex items-center justify-between px-3 py-1.5 border-t border-white/5 text-[11px] text-gray-400">
+        <div className="flex items-center justify-between px-3 py-1.5 border-t border-slate-700 text-[11px] text-slate-300 font-medium">
           <span className="flex items-center gap-1">
             <Code2 className="w-3.5 h-3.5 text-indigo-400" /> Languages (Left)
           </span>

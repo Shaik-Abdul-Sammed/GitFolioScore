@@ -116,7 +116,7 @@ function NetworkMatcher({ languages = [], targetRole = '' }) {
                       {cfg.label}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-400 leading-relaxed">{s.reason}</p>
+                  <p className="text-xs text-slate-300 font-medium leading-relaxed">{s.reason}</p>
                 </div>
               </div>
             );

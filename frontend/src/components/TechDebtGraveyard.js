@@ -50,7 +50,7 @@ function TechDebtGraveyard({ repos = [], username, onToast }) {
         </div>
 
         <div className="text-left sm:text-right">
-          <span className="text-xs text-gray-400 block">Quality Drag</span>
+          <span className="text-xs text-slate-300 font-medium block">Quality Drag</span>
           <span className="text-sm font-bold text-rose-400">
             {deadRepos.length > 0 ? `-${deadRepos.length * 3.5} pts penalty` : 'Zero Debt 🎉'}
           </span>
@@ -90,7 +90,7 @@ function TechDebtGraveyard({ repos = [], username, onToast }) {
                           {repo.name}
                         </a>
                       </div>
-                      <p className="text-[11px] text-gray-400 mt-0.5 line-clamp-1">
+                      <p className="text-[11px] text-slate-300 mt-0.5 line-clamp-1">
                         {repo.description || 'No description provided'}
                       </p>
                     </div>
@@ -100,7 +100,7 @@ function TechDebtGraveyard({ repos = [], username, onToast }) {
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-gray-400 pt-1 border-t border-white/5">
+                  <div className="flex items-center justify-between text-[11px] text-slate-300 pt-1 border-t border-slate-700">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3 text-amber-400" />
                       Inactive {yearsInactive} yrs ({daysInactive}d ago)
@@ -109,7 +109,7 @@ function TechDebtGraveyard({ repos = [], username, onToast }) {
                     <button
                       type="button"
                       onClick={() => handleCopyArchiveCmd(repo.name)}
-                      className="flex items-center gap-1 text-[10px] font-semibold text-indigo-300 hover:text-white transition px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/10 active:scale-95"
+                      className="flex items-center gap-1 text-[10px] font-semibold text-indigo-300 hover:text-white transition px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 active:scale-95"
                       title="Copy GitHub CLI archive command"
                     >
                       {copiedRepo === repo.name ? (

@@ -83,14 +83,14 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+        <div className="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700">
           <button
             type="button"
             onClick={() => setActiveTab('comparison')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               activeTab === 'comparison'
                 ? 'bg-cyan-500 text-white shadow-md'
-                : 'text-gray-300 hover:text-white hover:bg-white/10'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800'
             }`}
           >
             Growth Delta
@@ -101,7 +101,7 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               activeTab === 'past'
                 ? 'bg-cyan-500 text-white shadow-md'
-                : 'text-gray-300 hover:text-white hover:bg-white/10'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800'
             }`}
           >
             1 Year Ago
@@ -112,7 +112,7 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               activeTab === 'present'
                 ? 'bg-cyan-500 text-white shadow-md'
-                : 'text-gray-300 hover:text-white hover:bg-white/10'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800'
             }`}
           >
             Today
@@ -124,12 +124,12 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
         <div className="space-y-6 animate-fade-in">
           {/* Side by side metric cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-              <span className="text-xs text-gray-300 flex items-center gap-1">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-1">
+              <span className="text-xs text-slate-300 flex items-center gap-1 font-medium">
                 <Calendar className="w-3.5 h-3.5" /> 1 Year Ago Snapshot
               </span>
               <div className="text-2xl font-bold text-gray-200">
-                {pastScore} <span className="text-xs font-normal text-gray-400">/ 100</span>
+                {pastScore} <span className="text-xs font-medium text-slate-300">/ 100</span>
               </div>
               <div className="text-[11px] text-gray-300">
                 {oldRepos.length} Repos • {oldStars} Stars
@@ -226,7 +226,7 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
       )}
 
       {activeTab === 'past' && (
-        <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3 animate-fade-in text-xs text-gray-300">
+        <div className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 animate-fade-in text-xs text-gray-200">
           <div className="font-bold text-white text-sm">Repositories Active 1 Year Ago:</div>
           {oldRepos.length === 0 ? (
             <p className="text-gray-300 italic">No repositories recorded over 1 year ago.</p>
@@ -235,7 +235,7 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
               {oldRepos.map((r) => (
                 <div key={r.name} className="p-2.5 rounded-lg bg-black/40 border border-white/5">
                   <div className="font-semibold text-cyan-300">@{r.name}</div>
-                  <div className="text-gray-300 text-[11px]">Created {new Date(r.created_at).toLocaleDateString()}</div>
+                  <div className="text-slate-300 text-[11px]">Created {new Date(r.created_at).toLocaleDateString()}</div>
                 </div>
               ))}
             </div>
@@ -244,7 +244,7 @@ function TimeMachineView({ repos = [], profile = {}, weights, currentScore = 80 
       )}
 
       {activeTab === 'present' && (
-        <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-3 animate-fade-in text-xs text-gray-300">
+        <div className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 animate-fade-in text-xs text-gray-200">
           <div className="font-bold text-white text-sm">Active Present Repositories ({repos.length}):</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {repos.slice(0, 6).map((r) => (

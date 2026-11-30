@@ -134,7 +134,7 @@ function FeedbackRating({ username, onToast, onRewardXP }) {
                 +50 XP REWARD
               </span>
             </div>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-slate-300 font-medium">
               Help us tune the AI scoring heuristics and multi-agent personas for future developers.
             </p>
           </div>
@@ -159,7 +159,7 @@ function FeedbackRating({ username, onToast, onRewardXP }) {
               You rated this analysis <span className="font-bold font-mono text-white">{rating} / 5 stars</span>. +50 XP has been credited to your score.
             </p>
             {comment && (
-              <p className="text-xs text-gray-400 italic max-w-md mx-auto pt-1">
+              <p className="text-xs text-slate-300 italic max-w-md mx-auto pt-1">
                 &ldquo;{comment}&rdquo;
               </p>
             )}
@@ -169,7 +169,7 @@ function FeedbackRating({ username, onToast, onRewardXP }) {
             <button
               type="button"
               onClick={handleEditRating}
-              className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-white px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:bg-slate-800 transition"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Update Rating</span>
@@ -227,7 +227,7 @@ function FeedbackRating({ username, onToast, onRewardXP }) {
 
           {/* Action Row */}
           <div className="flex items-center justify-between pt-1">
-            <span className="text-[11px] text-gray-400 font-mono">
+            <span className="text-[11px] text-slate-300 font-medium font-mono">
               Rating: <b className="text-amber-300">{rating ? `${rating}/5 Stars` : 'Unrated'}</b>
             </span>
 

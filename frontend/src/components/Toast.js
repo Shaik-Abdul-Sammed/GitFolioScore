@@ -38,7 +38,7 @@ function ToastContainer({ toasts = [], onDismiss }) {
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              className="text-gray-400 hover:text-white p-1 rounded-lg transition active:scale-90"
+              className="text-slate-300 hover:text-white p-1 rounded-lg transition active:scale-90"
               aria-label="Dismiss notification"
             >
               <X className="w-3.5 h-3.5" />

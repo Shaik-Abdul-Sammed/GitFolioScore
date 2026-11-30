@@ -9,7 +9,7 @@ function QuickChipsBar({ recentProfiles = [], famousUsers = [], onSelect, disabl
   return (
     <div className="w-full max-w-full mx-auto pt-1 animate-fade-in">
       <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap py-1.5 px-1 scroll-smooth">
-        <span className="text-[11px] font-semibold text-indigo-200/70 flex items-center gap-1 flex-shrink-0 pl-1">
+        <span className="text-[11px] font-bold text-indigo-200 flex items-center gap-1 flex-shrink-0 pl-1">
           <Sparkles className="w-3 h-3 text-indigo-300" />
           <span>Quick Try:</span>
         </span>
@@ -21,7 +21,7 @@ function QuickChipsBar({ recentProfiles = [], famousUsers = [], onSelect, disabl
             type="button"
             onClick={() => onSelect(p.username)}
             disabled={disabled}
-            className="animate-stagger-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-indigo-100 hover:text-white transition-all active:scale-95 flex-shrink-0 disabled:opacity-50"
+            className="animate-stagger-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 hover:text-white transition-all active:scale-95 flex-shrink-0 disabled:opacity-50"
             style={{ animationDelay: `${idx * 0.05}s` }}
             title={`Analyze @${p.username} (Previous score: ${p.score})`}
           >
@@ -44,7 +44,7 @@ function QuickChipsBar({ recentProfiles = [], famousUsers = [], onSelect, disabl
             type="button"
             onClick={() => onSelect(uname)}
             disabled={disabled}
-            className="animate-stagger-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 hover:bg-white/15 border border-white/10 text-indigo-200 hover:text-white transition-all active:scale-95 flex-shrink-0 disabled:opacity-50"
+            className="animate-stagger-chip inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white transition-all active:scale-95 flex-shrink-0 disabled:opacity-50"
             style={{ animationDelay: `${(recentProfiles.length + idx) * 0.05}s` }}
           >
             <span>@{uname}</span>

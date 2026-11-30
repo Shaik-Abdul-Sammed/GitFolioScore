@@ -65,7 +65,7 @@ function JDMatcher({ report }) {
         </div>
         <button
           type="button"
-          className="p-1.5 rounded-lg text-gray-400 hover:text-white transition"
+          className="p-1.5 rounded-lg text-slate-300 hover:text-white transition"
           aria-label={isOpen ? 'Collapse JD Matcher' : 'Expand JD Matcher'}
           aria-expanded={isOpen}
           aria-controls="jd-matcher-content"
@@ -76,7 +76,7 @@ function JDMatcher({ report }) {
 
       {isOpen && (
         <div id="jd-matcher-content" className="mt-5 space-y-4 animate-fade-in">
-          <p className="text-xs text-gray-400 leading-relaxed">
+          <p className="text-xs text-slate-300 font-medium leading-relaxed">
             Paste any job posting or requirements list. Our AI evaluates your repositories, languages, and technical depth to calculate an ATS match score and pinpoint missing keywords.
           </p>
 
@@ -93,7 +93,7 @@ function JDMatcher({ report }) {
           />
 
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-gray-400">
+            <span className="text-[11px] text-slate-300 font-medium">
               {jdText.length} characters entered
             </span>
             <button
@@ -126,9 +126,9 @@ function JDMatcher({ report }) {
           {matchResult && (
             <div className="pt-4 mt-4 border-t border-white/10 space-y-4">
               {/* Match Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-900 border border-slate-700">
                 <div>
-                  <span className="text-xs text-gray-400 block mb-0.5">ESTIMATED ATS FIT</span>
+                  <span className="text-xs text-slate-300 font-medium block mb-0.5">ESTIMATED ATS FIT</span>
                   <h4 className="text-xl font-extrabold text-white flex items-center gap-2">
                     <span className="text-indigo-400">{matchResult.matchPercentage}%</span>
                     <span>Role Alignment</span>

@@ -230,7 +230,7 @@ function UserSearchInput({
 
       <input
         ref={inputRef}
-        className="w-full pl-11 pr-24 py-3 rounded-xl text-white placeholder-indigo-200/50 bg-white/10 border border-white/20 backdrop-blur-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-400 focus:shadow-[0_0_15px_rgba(99,102,241,0.35)] transition-all duration-200"
+        className="w-full pl-11 pr-24 py-3 rounded-xl text-white placeholder-slate-300 font-medium bg-slate-900 border border-slate-600 backdrop-blur-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-400 focus:shadow-[0_0_15px_rgba(99,102,241,0.35)] transition-all duration-200"
         type="text"
         placeholder={placeholder}
         value={value}
@@ -259,7 +259,7 @@ function UserSearchInput({
           <button
             type="button"
             onClick={handleClear}
-            className="p-1 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition"
+            className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-slate-800 transition"
             aria-label="Clear input"
             title="Clear"
           >
@@ -275,7 +275,7 @@ function UserSearchInput({
           className={`p-1 rounded-md transition ${
             listening
               ? 'text-rose-400 bg-rose-500/20 ring-2 ring-rose-500 animate-pulse'
-              : 'text-gray-400 hover:text-indigo-200 hover:bg-white/10'
+              : 'text-slate-300 hover:text-white hover:bg-slate-800'
           }`}
           aria-label={listening ? 'Listening to voice search...' : 'Voice Search'}
           title={listening ? 'Listening... say e.g. "Analyze torvalds"' : 'Voice Search (say "Analyze torvalds")'}
@@ -292,7 +292,7 @@ function UserSearchInput({
               setOpen(false);
             }}
             className={`p-1 rounded-md transition ${
-              showHistory ? 'text-indigo-300 bg-white/15' : 'text-gray-400 hover:text-indigo-200 hover:bg-white/10'
+              showHistory ? 'text-indigo-300 bg-slate-800' : 'text-slate-300 hover:text-white hover:bg-slate-800'
             }`}
             aria-label="Recently viewed profiles"
             title="Recently viewed profiles"
@@ -303,7 +303,7 @@ function UserSearchInput({
 
         {/* Keyboard Shortcut Hint */}
         {!value && (
-          <kbd className="hidden sm:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-mono text-indigo-200/60 bg-white/10 rounded border border-white/15 pointer-events-none">
+          <kbd className="hidden sm:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-mono text-slate-200 bg-slate-800 rounded border border-slate-600 pointer-events-none">
             /
           </kbd>
         )}
@@ -316,13 +316,13 @@ function UserSearchInput({
           style={{ backgroundColor: '#090d16', zIndex: 9999 }}
         >
           <div
-            className="px-3.5 py-1.5 border-b border-gray-800 flex items-center justify-between text-[11px] text-gray-400 font-semibold uppercase tracking-wider sticky top-0 backdrop-blur-sm z-10"
+            className="px-3.5 py-1.5 border-b border-gray-800 flex items-center justify-between text-[11px] text-slate-300 font-semibold uppercase tracking-wider sticky top-0 backdrop-blur-sm z-10"
             style={{ backgroundColor: '#0d1322' }}
           >
             <span className="flex items-center gap-1.5 text-indigo-300">
               <Search className="w-3.5 h-3.5 text-indigo-400" /> GitHub Developers
             </span>
-            <span className="text-[10px] text-gray-500">{results.length} results</span>
+            <span className="text-[10px] text-slate-400 font-medium">{results.length} results</span>
           </div>
 
           {results.map((user, idx) => (
@@ -353,7 +353,7 @@ function UserSearchInput({
                     @{user.login}
                   </span>
                   {user.name && (
-                    <span className="text-[11px] text-gray-400 truncate">
+                    <span className="text-[11px] text-slate-300 truncate">
                       {user.name}
                     </span>
                   )}
@@ -364,7 +364,7 @@ function UserSearchInput({
                   </span>
                 )}
                 {user.type === 'Organization' && (
-                  <span className="ml-auto text-[10px] text-gray-400 bg-gray-800 px-2 py-0.5 rounded-full border border-gray-700">
+                  <span className="ml-auto text-[10px] text-slate-200 bg-gray-800 px-2 py-0.5 rounded-full border border-gray-700 font-medium">
                     org
                   </span>
                 )}
@@ -372,7 +372,7 @@ function UserSearchInput({
             ))}
 
           <div
-            className="px-3.5 py-1.5 border-t border-gray-800/80 flex items-center justify-between text-[10px] text-gray-500 sticky bottom-0"
+            className="px-3.5 py-1.5 border-t border-gray-800/80 flex items-center justify-between text-[10px] text-slate-300 font-medium sticky bottom-0"
             style={{ backgroundColor: '#090d16' }}
           >
             <span>↑↓ Navigate</span>
@@ -389,13 +389,13 @@ function UserSearchInput({
           style={{ backgroundColor: '#090d16', zIndex: 9999 }}
         >
           <div
-            className="px-3.5 py-2 border-b border-gray-800 flex items-center justify-between text-[11px] text-gray-400 font-semibold uppercase tracking-wider sticky top-0 backdrop-blur-sm z-10"
+            className="px-3.5 py-2 border-b border-gray-800 flex items-center justify-between text-[11px] text-slate-300 font-semibold uppercase tracking-wider sticky top-0 backdrop-blur-sm z-10"
             style={{ backgroundColor: '#0d1322' }}
           >
             <span className="flex items-center gap-1.5 text-indigo-300">
               <History className="w-3.5 h-3.5 text-indigo-400" /> Recently Viewed
             </span>
-            <span className="text-[10px] text-gray-500">Last 5</span>
+            <span className="text-[10px] text-slate-400 font-medium">Last 5</span>
           </div>
           {recentProfiles.slice(0, 5).map((p) => (
             <button

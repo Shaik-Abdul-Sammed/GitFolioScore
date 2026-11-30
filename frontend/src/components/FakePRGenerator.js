@@ -78,7 +78,7 @@ function FakePRGenerator({ username, repos = [], onToast }) {
       <div className="space-y-4">
         {/* Preview box */}
         <div className="p-4 rounded-xl bg-slate-950/80 border border-white/10 space-y-2">
-          <div className="flex items-center justify-between text-xs text-gray-400 pb-2 border-b border-white/5">
+          <div className="flex items-center justify-between text-xs text-slate-300 font-medium pb-2 border-b border-white/5">
             <span className="font-mono text-indigo-300 flex items-center gap-1.5">
               <FileText className="w-3.5 h-3.5" /> {selectedRepo?.name} / README.md
             </span>

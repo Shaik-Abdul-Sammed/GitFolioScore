@@ -231,12 +231,12 @@ function TerminalEasterEgg({ username, score, data, advice }) {
           style={{ maxHeight: minimized ? '48px' : '380px' }}
         >
           {/* Top Bar */}
-          <div className="flex items-center justify-between px-4 py-2.5 bg-white/5 border-b border-white/10 select-none">
+          <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-700 select-none">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-rose-500/80 cursor-pointer" onClick={() => setOpen(false)} />
               <span className="w-3 h-3 rounded-full bg-amber-500/80 cursor-pointer" onClick={() => setMinimized(!minimized)} />
               <span className="w-3 h-3 rounded-full bg-emerald-500/80 cursor-pointer" onClick={() => setMatrixMode(!matrixMode)} />
-              <span className="ml-2 text-xs font-mono font-semibold text-gray-300">
+              <span className="ml-2 text-xs font-mono font-semibold text-slate-200">
                 terminal — gitfolioscore
               </span>
             </div>
@@ -245,7 +245,7 @@ function TerminalEasterEgg({ username, score, data, advice }) {
               <button
                 type="button"
                 onClick={() => setMinimized(!minimized)}
-                className="p-1 rounded text-gray-400 hover:text-white"
+                className="p-1 rounded text-slate-300 hover:text-white"
                 aria-label="Minimize"
               >
                 {minimized ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
@@ -253,7 +253,7 @@ function TerminalEasterEgg({ username, score, data, advice }) {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="p-1 rounded text-gray-400 hover:text-white"
+                className="p-1 rounded text-slate-300 hover:text-white"
                 aria-label="Close terminal"
               >
                 <X className="w-3.5 h-3.5" />
@@ -309,14 +309,14 @@ function TerminalEasterEgg({ username, score, data, advice }) {
                     }
                   }}
                   placeholder="type a command (e.g. help, score, sudo make me a sandwich)..."
-                  className="flex-1 bg-transparent text-xs font-mono text-white focus:outline-none placeholder:text-gray-500"
+                  className="flex-1 bg-transparent text-xs font-mono text-white focus:outline-none placeholder:text-slate-400"
                   autoFocus
                 />
                 <button
                   type="button"
                   onClick={handleCommand}
                   disabled={!input.trim()}
-                  className="p-1 rounded text-gray-400 hover:text-emerald-400 disabled:opacity-30 transition"
+                  className="p-1 rounded text-slate-300 hover:text-emerald-400 disabled:opacity-30 transition"
                   aria-label="Send command"
                 >
                   <Send className="w-3.5 h-3.5" />

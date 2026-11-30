@@ -207,7 +207,7 @@ function CompareDashboard({ user1, user2, onClose }) {
           {onClose && (
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
               aria-label="Close Comparison"
             >
               <X className="w-5 h-5" />
@@ -254,21 +254,21 @@ function CompareDashboard({ user1, user2, onClose }) {
                   @{u1Name} <ExternalLink className="w-2.5 h-2.5 ml-0.5" />
                 </a>
               </h4>
-              <p className="text-xs text-gray-400 line-clamp-1">{r1.profile?.bio || 'Software Developer'}</p>
+              <p className="text-xs text-slate-200 line-clamp-1">{r1.profile?.bio || 'Software Developer'}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-              <span className="text-[10px] text-gray-400 block">Score</span>
+            <div className="p-2 rounded-xl bg-slate-900 border border-slate-700">
+              <span className="text-[10px] text-slate-300 font-medium block">Score</span>
               <b className="text-indigo-400 text-lg">{r1.score}</b>
             </div>
-            <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-              <span className="text-[10px] text-gray-400 block">Stars</span>
+            <div className="p-2 rounded-xl bg-slate-900 border border-slate-700">
+              <span className="text-[10px] text-slate-300 font-medium block">Stars</span>
               <b className="text-white text-sm">{u1Stars}</b>
             </div>
-            <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-              <span className="text-[10px] text-gray-400 block">Followers</span>
+            <div className="p-2 rounded-xl bg-slate-900 border border-slate-700">
+              <span className="text-[10px] text-slate-300 font-medium block">Followers</span>
               <b className="text-white text-sm">{u1Followers}</b>
             </div>
           </div>
@@ -310,21 +310,21 @@ function CompareDashboard({ user1, user2, onClose }) {
                   @{u2Name} <ExternalLink className="w-2.5 h-2.5 ml-0.5" />
                 </a>
               </h4>
-              <p className="text-xs text-gray-400 line-clamp-1">{r2.profile?.bio || 'Software Developer'}</p>
+              <p className="text-xs text-slate-200 line-clamp-1">{r2.profile?.bio || 'Software Developer'}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-              <span className="text-[10px] text-gray-400 block">Score</span>
+            <div className="p-2 rounded-xl bg-slate-900 border border-slate-700">
+              <span className="text-[10px] text-slate-300 font-medium block">Score</span>
               <b className="text-purple-400 text-lg">{r2.score}</b>
             </div>
-            <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-              <span className="text-[10px] text-gray-400 block">Stars</span>
+            <div className="p-2 rounded-xl bg-slate-900 border border-slate-700">
+              <span className="text-[10px] text-slate-300 font-medium block">Stars</span>
               <b className="text-white text-sm">{u2Stars}</b>
             </div>
-            <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-              <span className="text-[10px] text-gray-400 block">Followers</span>
+            <div className="p-2 rounded-xl bg-slate-900 border border-slate-700">
+              <span className="text-[10px] text-slate-300 font-medium block">Followers</span>
               <b className="text-white text-sm">{u2Followers}</b>
             </div>
           </div>
@@ -352,13 +352,13 @@ function CompareDashboard({ user1, user2, onClose }) {
                 }`}
               >
                 <div className="flex items-center justify-between font-semibold mb-1">
-                  <span className="text-gray-300">{cat.label}</span>
+                  <span className="text-gray-200">{cat.label}</span>
                   <span className="text-[11px]">
-                    <span className={u1Win ? 'text-indigo-400 font-bold' : 'text-gray-400'}>
+                    <span className={u1Win ? 'text-indigo-400 font-bold' : 'text-slate-300'}>
                       @{u1Name} ({cat.v1})
                     </span>
-                    <span className="text-gray-500 mx-1.5">vs</span>
-                    <span className={u2Win ? 'text-purple-400 font-bold' : 'text-gray-400'}>
+                    <span className="text-slate-400 mx-1.5 font-medium">vs</span>
+                    <span className={u2Win ? 'text-purple-400 font-bold' : 'text-slate-300'}>
                       @{u2Name} ({cat.v2})
                     </span>
                   </span>
@@ -386,10 +386,10 @@ function CompareDashboard({ user1, user2, onClose }) {
       {radarData.length >= 3 && (
         <div className="p-4 rounded-2xl border border-white/10 bg-black/20 mb-6">
           <div className="flex items-center justify-between mb-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-300 flex items-center gap-2">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-200 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-emerald-400" /> Skill Gap Radar Overlay
             </h4>
-            <span className="text-[11px] text-gray-400">Comparing top language distribution</span>
+            <span className="text-[11px] text-slate-300 font-medium">Comparing top language distribution</span>
           </div>
 
           <div className="w-full h-56">
@@ -551,7 +551,7 @@ function CompareDashboard({ user1, user2, onClose }) {
 
           {similarityData.stackOverlap && similarityData.stackOverlap.length > 0 && (
             <div>
-              <span className="text-[11px] font-semibold text-gray-400">Tech Stack Overlap: </span>
+              <span className="text-[11px] font-semibold text-slate-300">Tech Stack Overlap: </span>
               <div className="inline-flex flex-wrap gap-1 mt-1">
                 {similarityData.stackOverlap.map((tech, i) => (
                   <span
@@ -567,15 +567,15 @@ function CompareDashboard({ user1, user2, onClose }) {
 
           {similarityData.similarProjects && similarityData.similarProjects.length > 0 && (
             <div className="space-y-1.5 pt-1">
-              <span className="text-[11px] font-semibold text-gray-400">Direct Project Matches:</span>
+              <span className="text-[11px] font-semibold text-slate-300">Direct Project Matches:</span>
               {similarityData.similarProjects.map((p, idx) => (
-                <div key={idx} className="text-xs p-2 rounded-lg bg-white/5 border border-white/10 flex flex-col gap-1">
+                <div key={idx} className="text-xs p-2 rounded-lg bg-slate-900 border border-slate-700 flex flex-col gap-1">
                   <div className="flex items-center gap-2 text-indigo-300 font-medium">
                     <span>@{u1Name}: <b>{p.user1Repo}</b></span>
                     <span>⇄</span>
                     <span>@{u2Name}: <b>{p.user2Repo}</b></span>
                   </div>
-                  <p className="text-[11px] text-gray-400">{p.description}</p>
+                  <p className="text-[11px] text-slate-300">{p.description}</p>
                 </div>
               ))}
             </div>
@@ -610,7 +610,7 @@ function CompareDashboard({ user1, user2, onClose }) {
               </div>
               <button
                 onClick={() => setShowReadmeModal(false)}
-                className="p-1 rounded-lg text-gray-400 hover:text-white transition"
+                className="p-1 rounded-lg text-slate-300 hover:text-white transition"
               >
                 <X className="w-5 h-5" />
               </button>

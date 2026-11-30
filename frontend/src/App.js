@@ -264,7 +264,7 @@ function App() {
     docs: 10,
   });
 
-  const [dark, setDark] = useDarkMode();
+  const [dark, setDark] = useDarkMode(true);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [showQuotaModal, setShowQuotaModal] = useState(false);
   const currentRequestId = useRef(0);
@@ -281,9 +281,9 @@ function App() {
   const [auditCount, setAuditCount] = useState(0);
   const { i18n } = useTranslation();
 
-  // Force clear stale cache on fresh install / new version (v0.5.0)
+  // Force clear stale cache on fresh install / new version (v0.5.1)
   useEffect(() => {
-    const CURRENT_VERSION = 'v0.5.0';
+    const CURRENT_VERSION = 'v0.5.1';
     try {
       if (typeof localStorage !== 'undefined') {
         if (localStorage.getItem('app_version') !== CURRENT_VERSION) {
@@ -1159,7 +1159,7 @@ function App() {
                 Scored & AI-Advised
               </span>
             </h2>
-            <p className="text-indigo-200/80 text-base md:text-lg max-w-2xl mx-auto mb-6">
+            <p className="text-indigo-100 font-medium text-base md:text-lg max-w-2xl mx-auto mb-6">
               Objective evaluation with scoring breakdown, strengths, red flags, and personalized AI career coaching.
             </p>
 
@@ -1171,7 +1171,7 @@ function App() {
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold transition-all ${
                   !showCompareInput
                     ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/25'
-                    : 'text-gray-400 hover:text-white'
+                    : 'text-slate-200 hover:text-white'
                 }`}
               >
                 <User className="w-3.5 h-3.5" />
@@ -1183,7 +1183,7 @@ function App() {
                 className={`flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold transition-all ${
                   showCompareInput
                     ? 'bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white shadow-lg shadow-rose-500/25'
-                    : 'text-gray-400 hover:text-white'
+                    : 'text-slate-200 hover:text-white'
                 }`}
               >
                 <Zap className="w-3.5 h-3.5 fill-current" />
@@ -1226,7 +1226,7 @@ function App() {
                     </select>
                   </div>
                 ) : (
-                  <div className="relative flex flex-col md:flex-row items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/15 backdrop-blur-xl animate-fade-in shadow-2xl z-40">
+                  <div className="relative flex flex-col md:flex-row items-center gap-3 p-3.5 rounded-2xl bg-slate-900 border border-slate-700 backdrop-blur-xl animate-fade-in shadow-2xl z-40">
                     <div className="relative flex-1 w-full">
                       <UserSearchInput
                         inputRef={mainInputRef}
@@ -1291,7 +1291,7 @@ function App() {
                     }`}
                   >
                     <span className="anime-eye-gleam absolute -top-1 -right-1 text-yellow-300 font-black pointer-events-none select-none text-[11px]">✦</span>
-                    <Flame className={`w-4 h-4 ${roastMode ? 'text-orange-400 fill-orange-400' : 'text-gray-400'}`} />
+                    <Flame className={`w-4 h-4 ${roastMode ? 'text-orange-400 fill-orange-400' : 'text-slate-300'}`} />
                     <span>{roastMode ? '🔥 Roast ON' : 'Roast Me'}</span>
                   </button>
 
@@ -1314,7 +1314,7 @@ function App() {
                   <button
                     type="button"
                     onClick={() => setShowWeights(true)}
-                    className="relative text-xs text-indigo-300 hover:text-white flex items-center gap-1.5 font-medium transition ring-1 ring-indigo-400/20 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 shadow-[0_0_10px_rgba(99,102,241,0.2)]"
+                    className="relative text-xs text-indigo-300 hover:text-white flex items-center gap-1.5 font-medium transition ring-1 ring-indigo-400/20 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 shadow-[0_0_10px_rgba(99,102,241,0.2)]"
                   >
                     <Sliders className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Custom Weights</span>
@@ -1475,7 +1475,7 @@ function App() {
                   <button
                     type="button"
                     onClick={() => setDismissedPortfolioPrompt(true)}
-                    className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition"
+                    className="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 transition"
                   >
                     Not Mine
                   </button>
@@ -1514,8 +1514,8 @@ function App() {
                 roastMode ? 'border-orange-500/50 bg-gradient-to-b from-orange-500/5 to-transparent' : ''
               }`}
               style={{
-                background: roastMode ? undefined : 'var(--card-bg, rgba(255, 255, 255, 0.03))',
-                borderColor: roastMode ? undefined : 'var(--border, rgba(255, 255, 255, 0.1))',
+                background: roastMode ? '#1c1917' : 'var(--card-bg)',
+                borderColor: roastMode ? '#ea580c' : 'var(--border)',
               }}
             >
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4 flex-wrap gap-2">
@@ -1706,7 +1706,7 @@ function App() {
 
                   {/* Phase 2, Feature 5: ATS Missing Keywords Scanner */}
                   {advice.atsMissingKeywords && advice.atsMissingKeywords.length > 0 && (
-                    <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 space-y-2">
                       <div className="flex items-center gap-2 text-xs font-semibold text-indigo-300">
                         <Target className="w-4 h-4 text-indigo-400" />
                         <span>ATS Missing Keywords Scanner ({targetRole})</span>
@@ -1733,14 +1733,14 @@ function App() {
                       {advice.actions.map((item, idx) => (
                         <div
                           key={idx}
-                          className="p-4 rounded-xl border border-white/10 bg-white/5 flex flex-col justify-between"
+                          className="p-4 rounded-xl border border-slate-700 bg-slate-900 flex flex-col justify-between"
                         >
                           <div>
                             <span className="inline-block w-6 h-6 rounded-full bg-indigo-500 text-white text-xs font-bold text-center leading-6 mb-2">
                               {idx + 1}
                             </span>
                             <h5 className="font-semibold text-sm mb-1">{item.action}</h5>
-                            <p className="text-xs text-gray-300 leading-relaxed font-medium">{item.rationale}</p>
+                            <p className="text-xs text-gray-200 leading-relaxed font-medium">{item.rationale}</p>
                           </div>
                         </div>
                       ))}
@@ -1980,7 +1980,7 @@ function App() {
 
       {/* Footer */}
       <footer className="mt-16 py-8 border-t border-white/10 text-center">
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-slate-300 font-medium">
           GitFolioScore on Anna AI OS — Evaluates GitHub portfolios like real hiring teams do.
         </p>
       </footer>

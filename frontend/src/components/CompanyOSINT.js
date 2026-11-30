@@ -163,9 +163,9 @@ Perform a rigorous OSINT gap analysis and return ONLY valid JSON:
         </div>
       </div>
 
-      <div className="text-xs text-gray-400 mb-4 flex items-center gap-2 bg-white/5 p-2.5 rounded-xl border border-white/5">
+      <div className="text-xs text-slate-300 font-medium mb-4 flex items-center gap-2 bg-slate-900 p-2.5 rounded-xl border border-slate-700">
         <span className="font-semibold text-indigo-300">Target Benchmark:</span>
-        <span className="text-gray-300">{currentCompany.tags}</span>
+        <span className="text-gray-200">{currentCompany.tags}</span>
       </div>
 
       {analysis && (
@@ -181,7 +181,7 @@ Perform a rigorous OSINT gap analysis and return ONLY valid JSON:
               </p>
             </div>
             <div className="text-center sm:text-right flex-shrink-0">
-              <div className="text-[10px] text-gray-400 uppercase font-bold">Role Match</div>
+              <div className="text-[10px] text-slate-300 uppercase font-bold">Role Match</div>
               <div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-pink-300">
                 {analysis.matchPercent}%
               </div>
@@ -224,7 +224,7 @@ Perform a rigorous OSINT gap analysis and return ONLY valid JSON:
 
           {/* Action Plan */}
           {analysis.actionPlan30Days && (
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-2">
               <div className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
                 <ArrowRight className="w-4 h-4 text-indigo-400" />
                 30-Day Preparation Roadmap for {currentCompany.name}

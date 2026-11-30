@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 
-export default function useDarkMode() {
+export default function useDarkMode(defaultVal = false) {
   const [dark, setDark] = useState(() => {
     try {
       const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('dark_mode') : null;
-      return saved ? JSON.parse(saved) : false;
+      return saved !== null ? JSON.parse(saved) : defaultVal;
     } catch {
-      return false;
+      return defaultVal;
     }
   });
 

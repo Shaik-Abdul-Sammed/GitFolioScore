@@ -84,7 +84,7 @@ function Breakdown({ breakdown, weights, onExplainScore }) {
                   <span>{meta.label}</span>
                   {meta.tip && (
                     <Tooltip content={meta.tip}>
-                      <HelpCircle className="w-3.5 h-3.5 text-gray-400 hover:text-indigo-400 cursor-pointer ml-0.5" />
+                      <HelpCircle className="w-3.5 h-3.5 text-slate-300 hover:text-indigo-400 cursor-pointer ml-0.5" />
                     </Tooltip>
                   )}
                 </span>

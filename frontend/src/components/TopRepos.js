@@ -152,14 +152,14 @@ function TopRepos({ repos, username }) {
               Recommended Top 3 Repos to Pin on GitHub
             </h4>
           </div>
-          <p className="text-xs text-indigo-300/70 mb-3">
+          <p className="text-xs text-indigo-200 font-medium mb-3">
             These flagship repositories showcase your strongest code velocity, documentation depth, and technical architecture:
           </p>
           <div className="grid gap-2 sm:grid-cols-3">
             {top3ToPin.map((repo, idx) => (
               <div
                 key={repo.name}
-                className="p-3 rounded-xl border border-white/10 bg-white/5 flex flex-col justify-between"
+                className="p-3 rounded-xl border border-slate-700 bg-slate-900 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1 mb-1">
@@ -173,7 +173,7 @@ function TopRepos({ repos, username }) {
                   <h5 title={repo.name} className="font-semibold text-xs truncate" style={{ color: 'var(--text-primary)' }}>
                     {repo.name}
                   </h5>
-                  <p className="text-[11px] line-clamp-2 text-gray-400 mt-1">
+                  <p className="text-[11px] line-clamp-2 text-slate-300 font-medium mt-1">
                     {repo.description || 'Core technical implementation project.'}
                   </p>
                 </div>
@@ -283,7 +283,7 @@ function TopRepos({ repos, username }) {
               </div>
               <button
                 onClick={() => setReadmeModalRepo(null)}
-                className="p-1 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition"
+                className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -297,7 +297,7 @@ function TopRepos({ repos, username }) {
                   <p className="text-sm font-sans font-medium text-indigo-200">
                     Drafting professional README for {readmeModalRepo.name}...
                   </p>
-                  <p className="text-xs font-sans text-gray-400">
+                  <p className="text-xs font-sans text-slate-300 font-medium">
                     Synthesizing architecture, setup instructions, and feature sections.
                   </p>
                 </div>
@@ -324,7 +324,7 @@ function TopRepos({ repos, username }) {
               className="p-4 border-t flex items-center justify-between gap-3"
               style={{ borderColor: 'var(--border)' }}
             >
-              <span className="text-xs font-sans text-gray-400">
+              <span className="text-xs font-sans text-slate-300 font-medium">
                 Ready to commit directly to your GitHub repo.
               </span>
               <div className="flex items-center gap-2">

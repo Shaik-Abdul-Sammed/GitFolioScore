@@ -62,7 +62,7 @@ function ReadmeWidgetGenerator({ username, score = 88, tier = 'Senior Developer'
           </div>
         </div>
 
-        <div className="flex items-center gap-2 bg-white/5 p-1 rounded-xl border border-white/10">
+        <div className="flex items-center gap-2 bg-slate-900 p-1 rounded-xl border border-slate-700">
           {['for-the-badge', 'flat-square', 'plastic'].map((st) => (
             <button
               key={st}
@@ -71,7 +71,7 @@ function ReadmeWidgetGenerator({ username, score = 88, tier = 'Senior Developer'
               className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
                 badgeStyle === st
                   ? 'bg-indigo-500 text-white shadow-md'
-                  : 'text-gray-400 hover:text-white'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               {st.replace(/-/g, ' ')}
@@ -83,7 +83,7 @@ function ReadmeWidgetGenerator({ username, score = 88, tier = 'Senior Developer'
       <div className="space-y-6">
         {/* Live Widget Preview */}
         <div className="p-6 rounded-xl bg-slate-950/80 border border-white/10 flex flex-col items-center justify-center space-y-4">
-          <div className="text-[11px] uppercase tracking-wider text-gray-400 font-bold">
+          <div className="text-[11px] uppercase tracking-wider text-slate-300 font-bold">
             Live README Preview
           </div>
 
@@ -100,11 +100,11 @@ function ReadmeWidgetGenerator({ username, score = 88, tier = 'Senior Developer'
                 <ShieldCheck className="w-3.5 h-3.5" /> GitFolioScore Analyzed
               </div>
               <div className="text-sm font-bold text-white">@{username || 'developer'}</div>
-              <div className="text-[11px] text-gray-400">{tier}</div>
+              <div className="text-[11px] text-slate-300 font-medium">{tier}</div>
             </div>
             <div className="text-right">
               <div className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300">
-                {score}<span className="text-xs font-normal text-gray-400"> / 100 max</span>
+                {score}<span className="text-xs font-medium text-slate-300"> / 100 max</span>
               </div>
             </div>
           </div>

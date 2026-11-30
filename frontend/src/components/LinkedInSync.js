@@ -367,7 +367,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                 PORTAL · 2 STEPS
               </span>
             </div>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-slate-300 font-medium">
               Cross-reference your claimed LinkedIn titles vs. real GitHub commits for hiring integrity.
             </p>
           </div>
@@ -375,7 +375,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
 
         <button
           type="button"
-          className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition"
+          className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
           aria-label={isOpen ? 'Collapse LinkedIn Sync' : 'Expand LinkedIn Sync'}
           aria-expanded={isOpen}
           aria-controls="linkedin-sync-content"
@@ -397,20 +397,20 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
               >
                 {step > 1 ? '✓' : '1'}
               </span>
-              <span className={step === 1 ? 'text-white font-bold' : 'text-gray-400'}>
+              <span className={step === 1 ? 'text-white font-bold' : 'text-slate-400'}>
                 1. Input Profile & Titles
               </span>
             </div>
-            <span className="text-gray-600">→</span>
+            <span className="text-slate-400 font-bold">→</span>
             <div className="flex items-center gap-2">
               <span
                 className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                  step === 2 ? 'bg-blue-500 text-white shadow-md shadow-blue-500/40' : 'bg-white/10 text-gray-400'
+                  step === 2 ? 'bg-blue-500 text-white shadow-md shadow-blue-500/40' : 'bg-slate-800 text-slate-400'
                 }`}
               >
                 2
               </span>
-              <span className={step === 2 ? 'text-white font-bold' : 'text-gray-400'}>
+              <span className={step === 2 ? 'text-white font-bold' : 'text-slate-400'}>
                 2. Brand Consistency Audit
               </span>
             </div>
@@ -427,7 +427,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                     !noLinkedInMode
                       ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30'
-                      : 'text-gray-400 hover:text-white'
+                      : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   I Have a LinkedIn Profile
@@ -438,7 +438,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
                     noLinkedInMode
                       ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/30'
-                      : 'text-gray-400 hover:text-white'
+                      : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   <span>No LinkedIn? Target Role Mode</span>
@@ -493,7 +493,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                     className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold transition border ${
                       roastMode
                         ? 'bg-orange-500/25 border-orange-500/60 text-orange-300 ring-2 ring-orange-400/30'
-                        : 'bg-white/5 border-white/15 text-gray-400 hover:text-white'
+                        : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'
                     }`}
                   >
                     <Flame className={`w-3.5 h-3.5 ${roastMode ? 'text-orange-400 fill-orange-400' : ''}`} />
@@ -502,7 +502,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                 </div>
 
                 <textarea
-                  className="w-full h-28 text-xs p-3 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500"
+                  className="w-full h-28 text-xs p-3 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-slate-400"
                   style={{ background: 'var(--bg-glass)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
                   placeholder={noLinkedInMode ? 'e.g. Building full-stack web applications with React and Node.js; exploring cloud deployment with Docker...' : 'e.g. Passionate full-stack engineer with 4 years building reactive user interfaces in React and robust backend microservices in Node...'}
                   value={linkedInText}
@@ -512,7 +512,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                   }}
                 />
                 <div className="flex justify-end pr-1 mt-1">
-                  <span className="text-[10px] text-gray-400">
+                  <span className="text-[10px] text-slate-300 font-medium">
                     {linkedInText.length} characters
                   </span>
                 </div>
@@ -551,7 +551,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                     type="button"
                     onClick={handleGenerateHeadlines}
                     disabled={generatingHeadlines}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-gray-200 transition active:scale-95 disabled:opacity-40"
+                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-200 transition active:scale-95 disabled:opacity-40"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                     <span>{generatingHeadlines ? 'Writing Headlines...' : 'Auto-Generate Headlines'}</span>
@@ -580,7 +580,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                   {/* Headline */}
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Suggested Headline:</span>
+                      <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Suggested Headline:</span>
                       <button
                         type="button"
                         onClick={() => handleCopyPart(fullProfile.headline, 'headline')}
@@ -598,7 +598,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                   {/* About Summary */}
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Suggested About Summary:</span>
+                      <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Suggested About Summary:</span>
                       <button
                         type="button"
                         onClick={() => handleCopyPart(fullProfile.about, 'about')}
@@ -616,13 +616,13 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                   {/* Featured Projects */}
                   {fullProfile.featured?.length > 0 && (
                     <div className="space-y-1.5">
-                      <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Featured Projects to Add:</span>
+                      <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Featured Projects to Add:</span>
                       <div className="space-y-1.5">
                         {fullProfile.featured.map((proj, pIdx) => (
                           <div key={pIdx} className="p-2.5 rounded-lg bg-slate-950/80 border border-white/10 flex items-center justify-between text-xs">
                             <div>
                               <div className="font-bold text-white">{proj.name} ({proj.lang})</div>
-                              <div className="text-[11px] text-gray-400">{proj.desc}</div>
+                              <div className="text-[11px] text-slate-300">{proj.desc}</div>
                             </div>
                             <button
                               type="button"
@@ -666,7 +666,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-950/70 border border-white/10">
-                  <span className="text-[10px] text-gray-400 font-gaming uppercase tracking-wider block mb-1">
+                  <span className="text-[10px] text-slate-300 font-gaming uppercase tracking-wider block mb-1">
                     {noLinkedInMode ? 'Target Role Readiness Verdict' : 'Brand Alignment Verdict'}
                   </span>
                   <p className="text-xs text-gray-200 leading-relaxed font-medium">
@@ -716,7 +716,7 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:text-white bg-white/5 border border-white/10 transition"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white bg-slate-900 border border-slate-700 transition"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Edit Profile Inputs</span>
@@ -745,13 +745,13 @@ function LinkedInSync({ report, onUpdateHiringReadiness }) {
                 {headlines.map((hl, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between gap-3 text-xs"
+                    className="p-3 rounded-xl border border-slate-700 bg-slate-900 flex items-center justify-between gap-3 text-xs"
                   >
                     <span className="text-gray-200 font-medium">{hl}</span>
                     <button
                       type="button"
                       onClick={() => handleCopyHeadline(hl, idx)}
-                      className="px-2.5 py-1 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-gray-300 transition flex items-center gap-1 flex-shrink-0"
+                      className="px-2.5 py-1 rounded-lg border border-slate-600 bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition flex items-center gap-1 flex-shrink-0"
                     >
                       {copiedIndex === idx ? (
                         <>

@@ -173,7 +173,7 @@ Produce a humorous and insightful JSON response in this exact format:
       </div>
 
       {!roast && !loading && (
-        <div className="text-center py-8 text-gray-400 text-xs">
+        <div className="text-center py-8 text-slate-300 font-medium text-xs">
           <GitCommit className="w-8 h-8 mx-auto mb-2 opacity-40 text-rose-400" />
           Click above to fetch recent Git commits for <span className="text-white font-mono font-semibold">@{username}</span> and unleash the AI roaster.
         </div>
@@ -203,25 +203,25 @@ Produce a humorous and insightful JSON response in this exact format:
               </p>
             </div>
             <div className="text-center sm:text-right flex-shrink-0">
-              <div className="text-[10px] text-gray-400 uppercase font-bold">Commit Hygiene</div>
+              <div className="text-[10px] text-slate-300 uppercase font-bold">Commit Hygiene</div>
               <div className="text-3xl font-black text-rose-400">
-                {roast.hygieneScore}<span className="text-sm font-normal text-gray-500">/100</span>
+                {roast.hygieneScore}<span className="text-sm font-normal text-slate-300">/100</span>
               </div>
             </div>
           </div>
 
           <div className="space-y-2">
-            <div className="text-xs font-bold text-gray-300 flex items-center gap-1.5">
+            <div className="text-xs font-bold text-gray-200 flex items-center gap-1.5">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
               Worst Commit Message Offenders
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {(roast.worstOffenders || []).map((item, idx) => (
-                <div key={idx} className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs">
+                <div key={idx} className="p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs">
                   <div className="font-mono text-rose-300 font-semibold mb-1 truncate">
                     git commit -m &quot;{item.commit}&quot;
                   </div>
-                  <div className="text-gray-400 text-[11px]">{item.critique}</div>
+                  <div className="text-slate-300 text-[11px]">{item.critique}</div>
                 </div>
               ))}
             </div>

@@ -164,7 +164,7 @@ function ScoreSimulator({ data, weights }) {
         <button
           type="button"
           onClick={handleReset}
-          className="self-start sm:self-center flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-white hover:bg-white/10 transition border border-white/10 active:scale-95"
+          className="self-start sm:self-center flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 transition border border-slate-700 active:scale-95"
           title="Reset simulation"
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -174,10 +174,10 @@ function ScoreSimulator({ data, weights }) {
 
       {/* Simulator Comparison Display */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-xs text-gray-400 mb-1">Current Score</div>
+        <div className="p-4 rounded-xl bg-slate-900 border border-slate-700">
+          <div className="text-xs text-slate-300 mb-1 font-medium">Current Score</div>
           <div className="text-3xl font-black text-white">{baseScore}</div>
-          <div className="text-xs text-gray-400 mt-1 font-medium">{currentTier.name}</div>
+          <div className="text-xs text-slate-300 mt-1 font-medium">{currentTier.name}</div>
         </div>
 
         <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 relative overflow-hidden">
@@ -196,8 +196,8 @@ function ScoreSimulator({ data, weights }) {
           <div className="text-xs text-indigo-200 mt-1 font-medium">{simTier.name}</div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-center">
-          <div className="text-xs text-gray-400 mb-1">Tier Progression</div>
+        <div className="p-4 rounded-xl bg-slate-900 border border-slate-700 flex flex-col justify-center">
+          <div className="text-xs text-slate-300 mb-1 font-medium">Tier Progression</div>
           <div className="flex items-center gap-2 text-xs font-semibold text-white">
             <span className="truncate">{currentTier.name.split(' ')[0]}</span>
             <ArrowRight className="w-3.5 h-3.5 text-indigo-400 flex-shrink-0" />
@@ -215,7 +215,7 @@ function ScoreSimulator({ data, weights }) {
       {/* Controls */}
       <div className="space-y-4 pt-2">
         <div>
-          <div className="flex items-center justify-between text-xs font-semibold text-gray-300 mb-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-gray-200 mb-2">
             <span>What if I add +{extraStars} Stars to my projects?</span>
             <span className="font-mono text-indigo-400 font-bold">+{extraStars} ⭐</span>
           </div>
@@ -238,7 +238,7 @@ function ScoreSimulator({ data, weights }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-          <label className="flex items-center gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition select-none">
+          <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer hover:bg-slate-800 transition select-none">
             <input
               type="checkbox"
               checked={addReadmes}
@@ -248,7 +248,7 @@ function ScoreSimulator({ data, weights }) {
             <span className="text-xs text-gray-200 font-medium">Add READMEs to all repos</span>
           </label>
 
-          <label className="flex items-center gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition select-none">
+          <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer hover:bg-slate-800 transition select-none">
             <input
               type="checkbox"
               checked={addTopics}
@@ -258,7 +258,7 @@ function ScoreSimulator({ data, weights }) {
             <span className="text-xs text-gray-200 font-medium">Add topics &amp; tags</span>
           </label>
 
-          <label className="flex items-center gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition select-none">
+          <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer hover:bg-slate-800 transition select-none">
             <input
               type="checkbox"
               checked={boostActivity}

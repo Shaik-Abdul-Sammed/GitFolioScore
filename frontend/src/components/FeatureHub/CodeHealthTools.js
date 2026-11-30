@@ -119,8 +119,8 @@ export function DependencyCheckerModal({ repos = [], onClose, onToast, onRewardX
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-white font-mono">{v.pkg}</span>
-                    <span className="text-[10px] text-gray-300">v{v.installed}</span>
-                    <span className="text-[10px] text-gray-500 font-mono">({v.repo})</span>
+                    <span className="text-[10px] text-gray-200">v{v.installed}</span>
+                    <span className="text-[10px] text-slate-300 font-mono font-medium">({v.repo})</span>
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                     v.severity === 'CRITICAL' ? 'bg-red-500/20 text-red-300 border border-red-500/30' :
